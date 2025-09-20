@@ -3,6 +3,8 @@
 import { query } from '@/lib/db';
 import { z } from 'zod';
 
+export const runtime = 'nodejs';
+
 const LoginSchema = z.object({
   email: z.string().email({ message: 'Por favor, introduce un correo electrónico válido.' }),
   password: z.string().min(1, { message: 'La contraseña no puede estar vacía.' }),
@@ -58,7 +60,14 @@ export async function loginAction(
       },
     };
   } catch (error: any) {
-    console.error('Error de base de datos durante el login:', error);
+    console.error('Error de base de datos durante el login:', {
+        name: error?.name,
+        code: error?.code,
+        errno: error?.errno,
+        sqlState: error?.sqlState,
+        sqlMessage: error?.sqlMessage,
+        message: error?.message,
+    });
     return { success: false, message: `Error del servidor: ${error.message}` };
   }
 }

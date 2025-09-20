@@ -2,6 +2,8 @@ import { query } from '@/lib/db';
 import { PageHeader } from '@/components/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
+export const runtime = 'nodejs';
+
 export default async function DbExamplePage() {
   let users: any[] = [];
   let insertResult: any = null;
