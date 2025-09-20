@@ -6,24 +6,61 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { LogIn } from 'lucide-react';
-import { useState } from 'react';
+import { LogIn, LoaderCircle } from 'lucide-react';
+import { useEffect } from 'react';
 import { Logo } from '@/components/logo';
+import { useFormState, useFormStatus } from 'react-dom';
+import { loginAction } from '../actions';
+import { useToast } from '@/hooks/use-toast';
+
+const initialState = {
+  success: false,
+  message: '',
+};
+
+function SubmitButton() {
+    const { pending } = useFormStatus();
+  
+    return (
+      <Button type="submit" className="w-full" size="lg" disabled={pending}>
+        {pending ? (
+          <>
+            <LoaderCircle className="mr-2 animate-spin" />
+            Iniciando Sesión...
+          </>
+        ) : (
+          <>
+            <LogIn className="mr-2" />
+            Iniciar Sesión
+          </>
+        )}
+      </Button>
+    );
+  }
 
 export function LoginForm() {
   const { login } = useAuth();
   const router = useRouter();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [state, formAction] = useFormState(loginAction, initialState);
+  const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // For demo purposes, any email/password will work.
-    if(email && password) {
-      login({ email, name: email.split('@')[0] });
+  useEffect(() => {
+    if (state.success && state.user) {
+      toast({
+        title: '¡Éxito!',
+        description: state.message,
+      });
+      login(state.user);
       router.push('/');
     }
-  };
+    if (!state.success && state.message) {
+      toast({
+        variant: 'destructive',
+        title: 'Error de Inicio de Sesión',
+        description: state.message,
+      });
+    }
+  }, [state, login, router, toast]);
 
   return (
     <Card>
@@ -33,33 +70,28 @@ export function LoginForm() {
         <CardDescription>Introduce tus credenciales para iniciar sesión.</CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form action={formAction} className="space-y-6">
           <div className="space-y-2">
             <Label htmlFor="email">Correo Electrónico</Label>
             <Input 
               id="email" 
+              name="email"
               type="email" 
               placeholder="estudiante@universidad.edu" 
               required 
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
           <div className="space-y-2">
             <Label htmlFor="password">Contraseña</Label>
             <Input 
               id="password" 
+              name="password"
               type="password" 
               placeholder="••••••••" 
               required 
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
             />
           </div>
-          <Button type="submit" className="w-full" size="lg">
-            <LogIn className="mr-2" />
-            Iniciar Sesión
-          </Button>
+          <SubmitButton />
         </form>
       </CardContent>
     </Card>
