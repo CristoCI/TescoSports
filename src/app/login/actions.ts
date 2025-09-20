@@ -3,8 +3,6 @@
 import { query } from '@/lib/db';
 import { z } from 'zod';
 
-export const runtime = 'nodejs';
-
 const LoginSchema = z.object({
   email: z.string().email({ message: 'Por favor, introduce un correo electrónico válido.' }),
   password: z.string().min(1, { message: 'La contraseña no puede estar vacía.' }),
