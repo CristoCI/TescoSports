@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, ListCollapse, Shield, LogIn, LogOut } from 'lucide-react';
+import { Home, ListCollapse, Shield, LogIn, LogOut, Database } from 'lucide-react';
 import {
   Sidebar,
   SidebarHeader,
@@ -24,6 +24,7 @@ const menuItems = [
   { href: '/', label: 'Catálogo de Equipos', icon: Home },
   { href: '/history', label: 'Historial de Alquileres', icon: ListCollapse },
   { href: '/admin', label: 'Panel de Administración', icon: Shield },
+  { href: '/db-example', label: 'Ejemplo DB', icon: Database },
 ];
 
 export function MainSidebar() {
