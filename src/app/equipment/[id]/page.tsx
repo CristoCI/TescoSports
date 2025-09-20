@@ -40,7 +40,7 @@ export default function EquipmentDetailsPage({ params }: { params: { id: string 
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Rental Rules</CardTitle>
+              <CardTitle>Reglas de Alquiler</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-2">
@@ -56,7 +56,7 @@ export default function EquipmentDetailsPage({ params }: { params: { id: string 
 
           <Card>
             <CardHeader>
-              <CardTitle>Reserve Equipment</CardTitle>
+              <CardTitle>Reservar Equipo</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col items-center">
               <Calendar
@@ -66,7 +66,7 @@ export default function EquipmentDetailsPage({ params }: { params: { id: string 
               />
               <Button size="lg" className="mt-4 w-full" disabled={equipment.status === 'Rented'}>
                 <CalendarIcon className="mr-2 h-4 w-4" />
-                {equipment.status === 'Available' ? 'Confirm Reservation' : 'Currently Rented'}
+                {equipment.status === 'Available' ? 'Confirmar Reserva' : 'Actualmente Alquilado'}
               </Button>
             </CardContent>
           </Card>

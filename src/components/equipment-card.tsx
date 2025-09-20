@@ -40,7 +40,7 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
             {equipment.description}
           </CardDescription>
           <div className="mt-4 flex items-center justify-end text-sm font-semibold text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-            View Details <ArrowRight className="ml-2 h-4 w-4" />
+            Ver Detalles <ArrowRight className="ml-2 h-4 w-4" />
           </div>
         </CardContent>
       </Card>

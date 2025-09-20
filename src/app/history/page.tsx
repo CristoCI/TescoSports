@@ -16,19 +16,19 @@ export default function RentalHistoryPage() {
   return (
     <main className="container mx-auto px-4 py-8">
       <PageHeader
-        title="Rental History"
-        description="A log of all past and current equipment rentals."
+        title="Historial de Alquileres"
+        description="Un registro de todos los alquileres de equipos pasados y actuales."
       />
       <Card>
         <CardContent className="p-0">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Equipment</TableHead>
-                <TableHead>Student</TableHead>
-                <TableHead>Rental Date</TableHead>
-                <TableHead>Return Date</TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead>Equipo</TableHead>
+                <TableHead>Estudiante</TableHead>
+                <TableHead>Fecha de Alquiler</TableHead>
+                <TableHead>Fecha de Devolución</TableHead>
+                <TableHead>Estado</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -46,7 +46,7 @@ export default function RentalHistoryPage() {
                   </TableCell>
                   <TableCell>
                     <Badge variant={rental.returnDate ? 'secondary' : 'default'}>
-                      {rental.returnDate ? 'Returned' : 'Rented'}
+                      {rental.returnDate ? 'Devuelto' : 'Alquilado'}
                     </Badge>
                   </TableCell>
                 </TableRow>

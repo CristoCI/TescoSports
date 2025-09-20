@@ -24,12 +24,12 @@ function SubmitButton() {
       {pending ? (
         <>
           <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
-          Generating...
+          Generando...
         </>
       ) : (
         <>
           <BrainCircuit className="mr-2 h-4 w-4" />
-          Generate Suggestion
+          Generar Sugerencia
         </>
       )}
     </Button>
@@ -54,39 +54,39 @@ export function InventoryForm({ sampleHistoricalData, sampleInventoryData }: { s
     <div className="grid lg:grid-cols-2 gap-8 items-start">
       <Card>
         <CardHeader>
-          <CardTitle>Input Data</CardTitle>
-          <CardDescription>Provide details about your inventory and its usage. We've pre-filled it with sample data.</CardDescription>
+          <CardTitle>Datos de Entrada</CardTitle>
+          <CardDescription>Proporcione detalles sobre su inventario y su uso. Lo hemos pre-llenado con datos de muestra.</CardDescription>
         </CardHeader>
         <CardContent>
           <form action={formAction} className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="historicalUsageData">Historical Usage Data</Label>
+              <Label htmlFor="historicalUsageData">Datos Históricos de Uso</Label>
               <Textarea
                 id="historicalUsageData"
                 name="historicalUsageData"
-                placeholder="e.g., - Basketball rented on 5/10/2024..."
+                placeholder="ej., - Baloncesto alquilado el 10/05/2024..."
                 rows={8}
                 defaultValue={sampleHistoricalData}
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="currentInventoryLevels">Current Inventory Levels</Label>
+              <Label htmlFor="currentInventoryLevels">Niveles de Inventario Actuales</Label>
               <Textarea
                 id="currentInventoryLevels"
                 name="currentInventoryLevels"
-                placeholder="e.g., - Basketball: 1 unit (Available)..."
+                placeholder="ej., - Baloncesto: 1 unidad (Disponible)..."
                 rows={8}
                 defaultValue={sampleInventoryData}
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="demandForecast">Demand Forecast (Optional)</Label>
+              <Label htmlFor="demandForecast">Previsión de Demanda (Opcional)</Label>
               <Textarea
                 id="demandForecast"
                 name="demandForecast"
-                placeholder="e.g., Increased demand for volleyballs expected next month due to tournament."
+                placeholder="ej., Se espera un aumento de la demanda de balones de voleibol el próximo mes debido a un torneo."
                 rows={4}
               />
             </div>
@@ -98,27 +98,27 @@ export function InventoryForm({ sampleHistoricalData, sampleInventoryData }: { s
       <Card className="sticky top-8">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Lightbulb className="text-primary" /> AI Suggestion
+            <Lightbulb className="text-primary" /> Sugerencia de IA
           </CardTitle>
-          <CardDescription>The optimal inventory levels suggested by AI will appear here.</CardDescription>
+          <CardDescription>Los niveles óptimos de inventario sugeridos por la IA aparecerán aquí.</CardDescription>
         </CardHeader>
         <CardContent>
           {useFormStatus().pending && (
             <div className="flex items-center justify-center p-8 space-x-2 text-muted-foreground animate-pulse">
               <LoaderCircle className="h-5 w-5" />
-              <span>Analyzing data...</span>
+              <span>Analizando datos...</span>
             </div>
           )}
           {state.data && (
             <div className="space-y-4">
               <Alert>
-                <AlertTitle className="font-bold">Suggested Quantities</AlertTitle>
+                <AlertTitle className="font-bold">Cantidades Sugeridas</AlertTitle>
                 <AlertDescription className="whitespace-pre-wrap">
                   {state.data.suggestedQuantities}
                 </AlertDescription>
               </Alert>
               <Alert>
-                <AlertTitle className="font-bold">Rationale</AlertTitle>
+                <AlertTitle className="font-bold">Justificación</AlertTitle>
                 <AlertDescription className="whitespace-pre-wrap">
                   {state.data.rationale}
                 </AlertDescription>
@@ -127,7 +127,7 @@ export function InventoryForm({ sampleHistoricalData, sampleInventoryData }: { s
           )}
           {!useFormStatus().pending && !state.data && (
               <div className="text-center text-muted-foreground p-8 border-dashed border-2 rounded-lg">
-                  Your results will be shown here.
+                  Tus resultados se mostrarán aquí.
               </div>
           )}
         </CardContent>

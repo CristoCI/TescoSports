@@ -20,14 +20,14 @@ export default function AdminDashboardPage() {
   return (
     <main className="container mx-auto px-4 py-8">
       <PageHeader
-        title="Admin Dashboard"
-        description="Manage inventory and gain insights into equipment usage."
+        title="Panel de Administración"
+        description="Gestiona el inventario y obtén información sobre el uso del equipo."
       />
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-8">
         <Card>
           <CardHeader>
-            <CardTitle>Total Equipment</CardTitle>
+            <CardTitle>Equipo Total</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-4xl font-bold">{totalEquipment}</p>
@@ -35,7 +35,7 @@ export default function AdminDashboardPage() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Available</CardTitle>
+            <CardTitle>Disponibles</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-4xl font-bold text-accent">{availableItems}</p>
@@ -43,7 +43,7 @@ export default function AdminDashboardPage() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Rented</CardTitle>
+            <CardTitle>Alquilados</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-4xl font-bold text-muted-foreground">{rentedItems}</p>
@@ -55,17 +55,17 @@ export default function AdminDashboardPage() {
         <Card className="flex flex-col">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <BrainCircuit className="text-primary" /> Inventory Intelligence
+              <BrainCircuit className="text-primary" /> Inteligencia de Inventario
             </CardTitle>
             <CardDescription>
-              Use AI to get suggestions for optimal inventory levels based on usage data.
+              Usa IA para obtener sugerencias de niveles de inventario óptimos basados en datos de uso.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex-grow" />
           <CardFooter>
             <Button asChild className='w-full'>
               <Link href="/admin/inventory-intelligence">
-                Get Suggestions <ArrowRight className="ml-2 h-4 w-4" />
+                Obtener Sugerencias <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
           </CardFooter>
@@ -73,16 +73,16 @@ export default function AdminDashboardPage() {
         <Card className="flex flex-col">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <ListOrdered className="text-primary" /> Manage Inventory
+              <ListOrdered className="text-primary" /> Gestionar Inventario
             </CardTitle>
             <CardDescription>
-              View and manage all equipment items in the catalog.
+              Ver y gestionar todos los artículos de equipo en el catálogo.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex-grow" />
           <CardFooter>
             <Button variant="outline" disabled className='w-full'>
-              Manage Items (Coming Soon)
+              Gestionar Artículos (Próximamente)
             </Button>
           </CardFooter>
         </Card>

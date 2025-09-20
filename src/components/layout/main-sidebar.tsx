@@ -21,9 +21,9 @@ import { Button } from '../ui/button';
 import { useRouter } from 'next/navigation';
 
 const menuItems = [
-  { href: '/', label: 'Equipment Catalog', icon: Home },
-  { href: '/history', label: 'Rental History', icon: ListCollapse },
-  { href: '/admin', label: 'Admin Dashboard', icon: Shield },
+  { href: '/', label: 'Catálogo de Equipos', icon: Home },
+  { href: '/history', label: 'Historial de Alquileres', icon: ListCollapse },
+  { href: '/admin', label: 'Panel de Administración', icon: Shield },
 ];
 
 export function MainSidebar() {
@@ -80,13 +80,13 @@ export function MainSidebar() {
         {isAuthenticated ? (
             <Button variant="ghost" className="justify-start gap-2 p-2 h-auto" onClick={handleLogout}>
                 <LogOut />
-                <span className="group-data-[collapsible=icon]:hidden">Log out</span>
+                <span className="group-data-[collapsible=icon]:hidden">Cerrar Sesión</span>
             </Button>
         ) : (
             <Button variant="ghost" asChild className="justify-start gap-2 p-2 h-auto">
                 <Link href="/login">
                     <LogIn />
-                    <span className="group-data-[collapsible=icon]:hidden">Login</span>
+                    <span className="group-data-[collapsible=icon]:hidden">Iniciar Sesión</span>
                 </Link>
             </Button>
         )}
