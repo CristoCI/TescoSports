@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import { getInventorySuggestion } from '../actions';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { BrainCircuit, Lightbulb, LoaderCircle } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useActionState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 const initialState = {
@@ -37,8 +37,9 @@ function SubmitButton() {
 }
 
 export function InventoryForm({ sampleHistoricalData, sampleInventoryData }: { sampleHistoricalData: string; sampleInventoryData: string; }) {
-  const [state, formAction] = useFormState(getInventorySuggestion, initialState);
+  const [state, formAction] = useActionState(getInventorySuggestion, initialState);
   const { toast } = useToast();
+  const { pending } = useFormStatus();
 
   useEffect(() => {
     if (state.message && (state.errors || state.message.includes('error'))) {
@@ -52,48 +53,48 @@ export function InventoryForm({ sampleHistoricalData, sampleInventoryData }: { s
 
   return (
     <div className="grid lg:grid-cols-2 gap-8 items-start">
-      <Card>
-        <CardHeader>
-          <CardTitle>Datos de Entrada</CardTitle>
-          <CardDescription>Proporcione detalles sobre su inventario y su uso. Lo hemos pre-llenado con datos de muestra.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form action={formAction} className="space-y-6">
-            <div className="space-y-2">
-              <Label htmlFor="historicalUsageData">Datos Históricos de Uso</Label>
-              <Textarea
-                id="historicalUsageData"
-                name="historicalUsageData"
-                placeholder="ej., - Baloncesto alquilado el 10/05/2024..."
-                rows={8}
-                defaultValue={sampleHistoricalData}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="currentInventoryLevels">Niveles de Inventario Actuales</Label>
-              <Textarea
-                id="currentInventoryLevels"
-                name="currentInventoryLevels"
-                placeholder="ej., - Baloncesto: 1 unidad (Disponible)..."
-                rows={8}
-                defaultValue={sampleInventoryData}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="demandForecast">Previsión de Demanda (Opcional)</Label>
-              <Textarea
-                id="demandForecast"
-                name="demandForecast"
-                placeholder="ej., Se espera un aumento de la demanda de balones de voleibol el próximo mes debido a un torneo."
-                rows={4}
-              />
-            </div>
-            <SubmitButton />
-          </form>
-        </CardContent>
-      </Card>
+      <form action={formAction}>
+        <Card>
+          <CardHeader>
+            <CardTitle>Datos de Entrada</CardTitle>
+            <CardDescription>Proporcione detalles sobre su inventario y su uso. Lo hemos pre-llenado con datos de muestra.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="historicalUsageData">Datos Históricos de Uso</Label>
+                <Textarea
+                  id="historicalUsageData"
+                  name="historicalUsageData"
+                  placeholder="ej., - Baloncesto alquilado el 10/05/2024..."
+                  rows={8}
+                  defaultValue={sampleHistoricalData}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="currentInventoryLevels">Niveles de Inventario Actuales</Label>
+                <Textarea
+                  id="currentInventoryLevels"
+                  name="currentInventoryLevels"
+                  placeholder="ej., - Baloncesto: 1 unidad (Disponible)..."
+                  rows={8}
+                  defaultValue={sampleInventoryData}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="demandForecast">Previsión de Demanda (Opcional)</Label>
+                <Textarea
+                  id="demandForecast"
+                  name="demandForecast"
+                  placeholder="ej., Se espera un aumento de la demanda de balones de voleibol el próximo mes debido a un torneo."
+                  rows={4}
+                />
+              </div>
+              <SubmitButton />
+          </CardContent>
+        </Card>
+      </form>
       
       <Card className="sticky top-8">
         <CardHeader>
@@ -103,7 +104,7 @@ export function InventoryForm({ sampleHistoricalData, sampleInventoryData }: { s
           <CardDescription>Los niveles óptimos de inventario sugeridos por la IA aparecerán aquí.</CardDescription>
         </CardHeader>
         <CardContent>
-          {useFormStatus().pending && (
+          {pending && (
             <div className="flex items-center justify-center p-8 space-x-2 text-muted-foreground animate-pulse">
               <LoaderCircle className="h-5 w-5" />
               <span>Analizando datos...</span>
@@ -125,7 +126,7 @@ export function InventoryForm({ sampleHistoricalData, sampleInventoryData }: { s
               </Alert>
             </div>
           )}
-          {!useFormStatus().pending && !state.data && (
+          {!pending && !state.data && (
               <div className="text-center text-muted-foreground p-8 border-dashed border-2 rounded-lg">
                   Tus resultados se mostrarán aquí.
               </div>

@@ -7,9 +7,9 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { LogIn, LoaderCircle } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useActionState } from 'react';
 import { Logo } from '@/components/logo';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import { loginAction } from '../actions';
 import { useToast } from '@/hooks/use-toast';
 
@@ -41,7 +41,7 @@ function SubmitButton() {
 export function LoginForm() {
   const { login } = useAuth();
   const router = useRouter();
-  const [state, formAction] = useFormState(loginAction, initialState);
+  const [state, formAction] = useActionState(loginAction, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
