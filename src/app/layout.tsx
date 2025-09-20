@@ -2,9 +2,8 @@ import type { Metadata } from 'next';
 import { cn } from '@/lib/utils';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
-import { MainSidebar } from '@/components/layout/main-sidebar';
 import { AuthProvider } from '@/hooks/use-auth';
+import { AppLayout } from '@/components/layout/app-layout';
 
 export const metadata: Metadata = {
   title: 'TescoSports',
@@ -28,12 +27,9 @@ export default function RootLayout({
       </head>
       <body className={cn('font-body antialiased')}>
         <AuthProvider>
-          <SidebarProvider>
-            <MainSidebar />
-            <SidebarInset className="bg-background">
-              {children}
-            </SidebarInset>
-          </SidebarProvider>
+          <AppLayout>
+            {children}
+          </AppLayout>
         </AuthProvider>
         <Toaster />
       </body>

@@ -18,6 +18,7 @@ import { Logo } from '@/components/logo';
 import { useAuth } from '@/hooks/use-auth';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { Button } from '../ui/button';
+import { useRouter } from 'next/navigation';
 
 const menuItems = [
   { href: '/', label: 'Equipment Catalog', icon: Home },
@@ -28,6 +29,12 @@ const menuItems = [
 export function MainSidebar() {
   const pathname = usePathname();
   const { isAuthenticated, user, logout } = useAuth();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    logout();
+    router.push('/login');
+  }
 
   return (
     <Sidebar>
@@ -71,9 +78,9 @@ export function MainSidebar() {
         ) : null}
 
         {isAuthenticated ? (
-            <Button variant="ghost" className="justify-start gap-2 p-2 h-auto" onClick={logout}>
+            <Button variant="ghost" className="justify-start gap-2 p-2 h-auto" onClick={handleLogout}>
                 <LogOut />
-                <span className="group-data-[collapsible=icon]:hidden">Logout</span>
+                <span className="group-data-[collapsible=icon]:hidden">Log out</span>
             </Button>
         ) : (
             <Button variant="ghost" asChild className="justify-start gap-2 p-2 h-auto">
