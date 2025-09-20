@@ -57,8 +57,8 @@ export async function loginAction(
         name: user.nombre,
       },
     };
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error de base de datos durante el login:', error);
-    return { success: false, message: 'Ocurrió un error en el servidor. Inténtalo más tarde.' };
+    return { success: false, message: `Error del servidor: ${error.message}` };
   }
 }
