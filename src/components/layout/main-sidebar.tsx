@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, ListCollapse, Shield } from 'lucide-react';
+import { Home, ListCollapse, Shield, LogIn, LogOut } from 'lucide-react';
 import {
   Sidebar,
   SidebarHeader,
@@ -12,8 +12,12 @@ import {
   SidebarMenuButton,
   SidebarFooter,
   SidebarTrigger,
+  SidebarSeparator,
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/logo';
+import { useAuth } from '@/hooks/use-auth';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { Button } from '../ui/button';
 
 const menuItems = [
   { href: '/', label: 'Equipment Catalog', icon: Home },
@@ -23,6 +27,7 @@ const menuItems = [
 
 export function MainSidebar() {
   const pathname = usePathname();
+  const { isAuthenticated, user, logout } = useAuth();
 
   return (
     <Sidebar>
@@ -50,8 +55,34 @@ export function MainSidebar() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <SidebarFooter>
-        {/* User profile section can be added here */}
+      <SidebarFooter className="p-2 flex flex-col gap-2">
+        <SidebarSeparator />
+        {isAuthenticated && user ? (
+          <div className="flex items-center gap-2 p-2 rounded-md bg-sidebar-accent text-sidebar-accent-foreground group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:justify-center">
+            <Avatar className="h-8 w-8 group-data-[collapsible=icon]:h-6 group-data-[collapsible=icon]:w-6">
+                <AvatarImage src={`https://avatar.vercel.sh/${user.email}.png`} alt={user.name} />
+                <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col text-sm group-data-[collapsible=icon]:hidden">
+                <span className='font-semibold'>{user.name}</span>
+                <span className='text-xs text-muted-foreground'>{user.email}</span>
+            </div>
+          </div>
+        ) : null}
+
+        {isAuthenticated ? (
+            <Button variant="ghost" className="justify-start gap-2 p-2 h-auto" onClick={logout}>
+                <LogOut />
+                <span className="group-data-[collapsible=icon]:hidden">Logout</span>
+            </Button>
+        ) : (
+            <Button variant="ghost" asChild className="justify-start gap-2 p-2 h-auto">
+                <Link href="/login">
+                    <LogIn />
+                    <span className="group-data-[collapsible=icon]:hidden">Login</span>
+                </Link>
+            </Button>
+        )}
       </SidebarFooter>
     </Sidebar>
   );
