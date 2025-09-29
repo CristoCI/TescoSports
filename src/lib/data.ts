@@ -52,6 +52,5 @@ export const rentalHistoryData: Rental[] = [
   { id: 'r-001', equipmentId: 'fball-01', equipmentName: 'Fútbol Americano', studentName: 'Alex Johnson', rentalDate: new Date('2024-05-10'), returnDate: new Date('2024-05-10') },
   { id: 'r-002', equipmentId: 'traket-01', equipmentName: 'Raqueta de Tenis', studentName: 'Maria Garcia', rentalDate: new Date('2024-05-09'), returnDate: new Date('2024-05-09') },
   { id: 'r-003', equipmentId: 'bball-01', equipmentName: 'Baloncesto', studentName: 'Sam Lee', rentalDate: new Date('2024-05-09'), returnDate: new Date('2024-05-10') },
-  { id: 'r-004', equipmentId: 'frisbee-01', equipmentName: 'Ultimate Frisbee', studentName: 'Chloe Davis', rentalDate: new Date('2024-05-08'), returnDate: new Date('2024-05-08') },
   { id: 'r-005', equipmentId: 'vball-01', equipmentName: 'Voleibol', studentName: 'Ben Carter', rentalDate: new Date('2024-05-07'), returnDate: new Date('2024-05-07') },
 ];
