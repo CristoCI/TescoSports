@@ -5,9 +5,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { PageHeader } from '@/components/page-header';
 import { StatusBadge } from '@/components/status-badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, Calendar as CalendarIcon } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Calendar } from '@/components/ui/calendar';
+import { CheckCircle } from 'lucide-react';
+import { EquipmentReservationCard } from './components/equipment-reservation-card';
 
 export default function EquipmentDetailsPage({ params }: { params: { id: string } }) {
   const equipment = equipmentData.find((e) => e.id === params.id);
@@ -54,22 +53,7 @@ export default function EquipmentDetailsPage({ params }: { params: { id: string 
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Reservar Equipo</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col items-center">
-              <Calendar
-                mode="single"
-                disabled={(date) => date < new Date() || equipment.status === 'Rented'}
-                initialFocus
-              />
-              <Button size="lg" className="mt-4 w-full" disabled={equipment.status === 'Rented'}>
-                <CalendarIcon className="mr-2 h-4 w-4" />
-                {equipment.status === 'Available' ? 'Confirmar Reserva' : 'Actualmente Alquilado'}
-              </Button>
-            </CardContent>
-          </Card>
+          <EquipmentReservationCard equipmentStatus={equipment.status} />
         </div>
       </div>
     </main>
