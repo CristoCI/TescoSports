@@ -38,23 +38,14 @@ export const equipmentData: Equipment[] = [
     imageId: '4',
   },
   {
-    id: 'frisbee-01',
-    name: 'Ultimate Frisbee',
-    description: 'Disco oficial de ultimate de 175g. Características de vuelo estables para lanzamientos largos.',
-    rules: ['Comprobar si hay grietas o daños antes de usarlo.'],
-    status: 'Rented',
-    category: 'Deportes de Campo',
-    imageId: '5',
-  },
-  {
-    id: 'yoga-01',
-    name: 'Esterilla de Yoga',
-    description: 'Esterilla de yoga gruesa y antideslizante para mayor comodidad y estabilidad. Incluye una correa de transporte.',
-    rules: ['Limpiar con el desinfectante proporcionado después de su uso.', 'Enrollar y asegurar con la correa para su devolución.'],
+    id: 'pingpong-01',
+    name: 'Set de Ping Pong',
+    description: 'Un set completo de ping pong que incluye dos raquetas y tres pelotas. Perfecto para partidos rápidos y recreativos.',
+    rules: ['Devolver todas las pelotas.', 'Informar de cualquier daño en las raquetas.'],
     status: 'Available',
-    category: 'Fitness',
-    imageId: '6',
-  },
+    category: 'Deportes de Raqueta',
+    imageId: '7',
+  }
 ];
 
 export const rentalHistoryData: Rental[] = [
