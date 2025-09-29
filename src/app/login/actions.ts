@@ -66,6 +66,11 @@ export async function loginAction(
         sqlMessage: error?.sqlMessage,
         message: error?.message,
     });
+    
+    if (error.code === 'ECONNREFUSED') {
+      return { success: false, message: 'Error de conexión: No se pudo conectar a la base de datos.' };
+    }
+    
     return { success: false, message: `Error del servidor: ${error.message}` };
   }
 }
