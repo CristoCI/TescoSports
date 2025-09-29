@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, ListCollapse, Shield, LogIn, LogOut, Database } from 'lucide-react';
+import { Home, ListCollapse, Shield, Database } from 'lucide-react';
 import {
   Sidebar,
   SidebarHeader,
@@ -29,14 +29,8 @@ const menuItems = [
 
 export function MainSidebar() {
   const pathname = usePathname();
-  const { isAuthenticated, user, logout } = useAuth();
-  const router = useRouter();
-
-  const handleLogout = () => {
-    logout();
-    router.push('/login');
-  }
-
+  const { user } = useAuth();
+  
   return (
     <Sidebar>
       <SidebarHeader>
@@ -65,7 +59,7 @@ export function MainSidebar() {
       </SidebarContent>
       <SidebarFooter className="p-2 flex flex-col gap-2">
         <SidebarSeparator />
-        {isAuthenticated && user ? (
+        {user ? (
           <div className="flex items-center gap-2 p-2 rounded-md bg-sidebar-accent text-sidebar-accent-foreground group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:justify-center">
             <Avatar className="h-8 w-8 group-data-[collapsible=icon]:h-6 group-data-[collapsible=icon]:w-6">
                 <AvatarImage src={`https://avatar.vercel.sh/${user.email}.png`} alt={user.name} />
@@ -77,20 +71,6 @@ export function MainSidebar() {
             </div>
           </div>
         ) : null}
-
-        {isAuthenticated ? (
-            <Button variant="ghost" className="justify-start gap-2 p-2 h-auto" onClick={handleLogout}>
-                <LogOut />
-                <span className="group-data-[collapsible=icon]:hidden">Cerrar Sesión</span>
-            </Button>
-        ) : (
-            <Button variant="ghost" asChild className="justify-start gap-2 p-2 h-auto">
-                <Link href="/login">
-                    <LogIn />
-                    <span className="group-data-[collapsible=icon]:hidden">Iniciar Sesión</span>
-                </Link>
-            </Button>
-        )}
       </SidebarFooter>
     </Sidebar>
   );

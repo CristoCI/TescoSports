@@ -17,34 +17,24 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+// Mock user data since login is removed
+const mockUser = {
+  name: 'Usuario Invitado',
+  email: 'guest@example.com'
+};
 
-  useEffect(() => {
-    // In a real app, you'd check for a token in localStorage or a cookie
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-    setLoading(false);
-  }, []);
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(mockUser);
 
   const login = (userData: User) => {
-    setUser(userData);
-    localStorage.setItem('user', JSON.stringify(userData));
+    // Login functionality is disabled
   };
 
   const logout = () => {
-    setUser(null);
-    localStorage.removeItem('user');
+    // Logout functionality is disabled
   };
 
-  const isAuthenticated = !!user;
-
-  if (loading) {
-    return null; // Or a loading spinner
-  }
+  const isAuthenticated = true; // Always authenticated
 
   return (
     <AuthContext.Provider value={{ user, isAuthenticated, login, logout }}>

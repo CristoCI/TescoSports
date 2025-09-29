@@ -8,22 +8,6 @@ import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  const { isAuthenticated } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!isAuthenticated && pathname !== '/login') {
-      router.push('/login');
-    }
-  }, [isAuthenticated, pathname, router]);
-
-  const isLoginPage = pathname === '/login';
-
-  if (isLoginPage) {
-    return <>{children}</>;
-  }
-
   return (
     <SidebarProvider>
       <MainSidebar />
