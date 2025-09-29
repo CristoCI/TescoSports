@@ -1,22 +1,14 @@
-import { query } from '@/lib/db';
 import { PageHeader } from '@/components/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default async function DbExamplePage() {
-  let users: any[] = [];
-  let insertResult: any = null;
+  // Se ha eliminado la consulta real a la base de datos para evitar errores de conexión.
+  // Ahora se utilizan datos de ejemplo.
+  const users: any[] = [
+    { id: 1, nombre: 'Usuario de Ejemplo 1', email: 'ejemplo1@test.com' },
+    { id: 2, nombre: 'Usuario de Ejemplo 2', email: 'ejemplo2@test.com' },
+  ];
   let error: string | null = null;
-
-  try {
-    // Ejemplo de SELECT
-    const selectQuery = 'SELECT * FROM usuarios LIMIT 10';
-    users = await query(selectQuery, []) as any[];
-
-    // El ejemplo de INSERT ha sido eliminado ya que no hay sistema de login.
-
-  } catch (e: any) {
-    error = e.message;
-  }
 
   return (
     <main className="container mx-auto px-4 py-8">
@@ -43,7 +35,7 @@ export default async function DbExamplePage() {
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground mb-4">
-              Mostrando los primeros 10 usuarios encontrados en la tabla `usuarios`.
+              Mostrando datos de ejemplo. La consulta a la base de datos real ha sido desactivada.
             </p>
             <pre className="bg-muted p-4 rounded-lg overflow-x-auto">
               <code>{JSON.stringify(users, null, 2)}</code>
