@@ -2,36 +2,47 @@ import { PageHeader } from '@/components/page-header';
 import { getEquipmentData } from '@/lib/data';
 import type { Equipment } from '@/lib/types';
 import { CategoryCard } from '@/components/category-card';
+import { UpsertCategorySheet } from '@/components/categories/upsert-category-sheet';
+import { Button } from '@/components/ui/button';
+import { PlusCircle } from 'lucide-react';
 
 export default async function Home() {
   const equipmentData = await getEquipmentData();
 
-  const equipmentByCategory = equipmentData.reduce((acc, equipment) => {
+  // This logic should eventually be replaced by a query to a dedicated 'categories' table
+  const categories = equipmentData.reduce((acc, equipment) => {
     const categoryName = equipment.categoria;
     if (!acc[categoryName]) {
       acc[categoryName] = {
-        // Crear un ID amigable para la URL a partir del nombre
         id: categoryName.toLowerCase().replace(/\s/g, '-'),
-        equipments: []
+        name: categoryName,
+        equipmentCount: 0,
+        image: equipment.foto
       };
     }
-    acc[categoryName].equipments.push(equipment);
+    acc[categoryName].equipmentCount += 1;
     return acc;
-  }, {} as Record<string, { id: string; equipments: Equipment[] }>);
+  }, {} as Record<string, { id: string; name: string; equipmentCount: number, image: string; }>);
+
 
   return (
     <>
       <PageHeader
         title="Catálogo de Equipos"
-        description="Explora y reserva el equipo deportivo disponible para alquilar seleccionando una categoría."
-      />
+        description="Gestiona categorías y explora el equipo disponible para alquilar."
+      >
+        <UpsertCategorySheet>
+          <Button>
+            <PlusCircle className="mr-2" />
+            Añadir Categoría
+          </Button>
+        </UpsertCategorySheet>
+      </PageHeader>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {Object.entries(equipmentByCategory).map(([categoryName, { id, equipments }]) => (
+        {Object.values(categories).map((category) => (
           <CategoryCard 
-            key={id} 
-            categoryId={id}
-            categoryName={categoryName}
-            equipmentImageId={equipments[0]?.foto}
+            key={category.id} 
+            category={category}
           />
         ))}
       </div>

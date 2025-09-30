@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, ListCollapse, Shield, ListOrdered } from 'lucide-react';
+import { Home, ListCollapse, Shield } from 'lucide-react';
 import {
   Sidebar,
   SidebarHeader,
