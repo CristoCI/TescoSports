@@ -1,5 +1,5 @@
 import type { Equipment, Rental, User } from './types';
-import { PlaceHolderImages } from './placeholder-images';
+// import { query } from './db';
 
 // --- MOCK DATA ---
 // NOTE: This is mock data for demonstration purposes.
@@ -14,7 +14,7 @@ const equipment: Equipment[] = [
     cantidadDisponible: 0,
     estado: 'Rented',
     descripcion: 'Balón oficial de la NBA, ideal para partidos en interiores y exteriores. Material de cuero compuesto para un agarre y control superiores.',
-    foto: PlaceHolderImages.find(p => p.id === '1')?.imageUrl || '',
+    foto: 'https://images.unsplash.com/photo-1496033604106-04799291ee86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxiYXNrZXRiYWxsJTIwY291cnR8ZW58MHx8fHwxNzU5MTAyNzM0fDA&ixlib=rb-4.1.0&q=80&w=1080',
   },
   {
     idEquipo: 'fball-01',
@@ -24,7 +24,7 @@ const equipment: Equipment[] = [
     cantidadDisponible: 1,
     estado: 'Available',
     descripcion: 'Balón de tamaño reglamentario para fútbol americano, fabricado con cuero de alta calidad para un rendimiento duradero.',
-    foto: PlaceHolderImages.find(p => p.id === '2')?.imageUrl || '',
+    foto: 'https://images.unsplash.com/photo-1566577738928-c49fe1932e84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmb290YmFsbCUyMGZpZWxkfGVufDB8fHx8MTc1OTA4NTc4NXww&ixlib=rb-4.1.0&q=80&w=1080',
   },
   {
     idEquipo: 'vball-01',
@@ -34,7 +34,7 @@ const equipment: Equipment[] = [
     cantidadDisponible: 1,
     estado: 'Available',
     descripcion: 'Balón de voleibol de playa oficial, suave al tacto y resistente al agua para partidos intensos en la arena.',
-    foto: PlaceHolderImages.find(p => p.id === '3')?.imageUrl || '',
+    foto: 'https://images.unsplash.com/photo-1742033993337-a4048922421e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx2b2xsZXliYWxsJTIwYmVhY2h8ZW58MHx8fHwxNzU5MTYyMzEzfDA&ixlib=rb-4.1.0&q=80&w=1080',
   },
   {
     idEquipo: 'pp-01',
@@ -44,7 +44,7 @@ const equipment: Equipment[] = [
     cantidadDisponible: 1,
     estado: 'Available',
     descripcion: 'Mesa de ping pong plegable de tamaño completo, perfecta para torneos o para un partido casual con amigos. Incluye red.',
-    foto: PlaceHolderImages.find(p => p.id === '24')?.imageUrl || '',
+    foto: 'https://storage.googleapis.com/stabl-agent-testing/project-1478553944654921614/images/clvqv0a7g0002138h94a87s6o.png',
   },
   {
     idEquipo: 'soccer-01',
@@ -54,10 +54,9 @@ const equipment: Equipment[] = [
     cantidadDisponible: 0,
     estado: 'Rented',
     descripcion: 'Balón de fútbol profesional, diseñado para un vuelo preciso y un control excelente en cualquier superficie.',
-    foto: PlaceHolderImages.find(p => p.id === '31')?.imageUrl || '',
+    foto: 'https://images.unsplash.com/photo-1551958214-2d5e23efa6a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2NjZXIlMjBiYWxsfGVufDB8fHx8MTc1OTM2NTg0Nnww&ixlib=rb-4.1.0&q=80&w=1080',
   },
 ];
-
 
 const users: User[] = [
   { uid: 'user-01', nombre: 'Juan', apellido: 'Pérez', email: 'juan.perez@university.edu', rol: 'Estudiante', matricula: 'S12345', fotoPerfil: '', salon: 'A-101', credencial: '', telefono: '', activo: true },
@@ -96,26 +95,42 @@ const rentalHistory: Rental[] = [
 // --- ASYNCHRONOUS DATA FETCHING FUNCTIONS ---
 
 export async function getEquipmentData(): Promise<Equipment[]> {
-  // Simulate network delay
+  // const rows = await query('SELECT * FROM equipos', []) as Equipment[];
+  // return rows;
   await new Promise(resolve => setTimeout(resolve, 50));
   return equipment;
 }
 
 export async function getEquipmentById(id: string): Promise<Equipment | null> {
-  // Simulate network delay
+  // const rows = await query('SELECT * FROM equipos WHERE idEquipo = ?', [id]) as Equipment[];
+  // return rows.length > 0 ? rows[0] : null;
   await new Promise(resolve => setTimeout(resolve, 50));
   const item = equipment.find((e) => e.idEquipo === id);
   return item || null;
 }
 
 export async function getRentalHistory(): Promise<Rental[]> {
-  // Simulate network delay
+  /* const sql = `
+    SELECT 
+      r.idRenta, r.idEquipo, r.idUsuario, r.fechaRenta, r.horaRenta, 
+      r.fechaDevolucionProgramada, r.fechaDevolucionReal, r.estado, r.supervisor,
+      e.nombre as equipmentName,
+      CONCAT(u.nombre, ' ', u.apellido) as studentName
+    FROM rentas r
+    JOIN equipos e ON r.idEquipo = e.idEquipo
+    JOIN usuarios u ON r.idUsuario = u.uid
+    ORDER BY r.fechaRenta DESC
+  `;
+  const rows = await query(sql, []) as Rental[];
+  return rows;
+  */
   await new Promise(resolve => setTimeout(resolve, 50));
   return rentalHistory;
 }
 
 export async function getUsers(): Promise<User[]> {
-    // Simulate network delay
+    // const rows = await query('SELECT * FROM usuarios', []) as User[];
+    // return rows;
     await new Promise(resolve => setTimeout(resolve, 50));
     return users;
 }

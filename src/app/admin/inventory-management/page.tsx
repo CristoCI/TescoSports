@@ -15,16 +15,11 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { MoreHorizontal, PlusCircle } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { PlusCircle } from "lucide-react";
 import { StatusBadge } from "@/components/status-badge";
 import Image from "next/image";
+import { UpsertEquipmentSheet } from "./components/upsert-equipment-sheet";
+import { EquipmentActions } from "./components/equipment-actions";
 
 export default async function InventoryManagementPage() {
   const equipment = await getEquipmentData();
@@ -35,10 +30,12 @@ export default async function InventoryManagementPage() {
         title="Gestión de Inventario"
         description="Ver, añadir, editar y eliminar artículos de equipo en el catálogo."
       >
-        <Button>
-          <PlusCircle className="mr-2" />
-          Añadir Equipo
-        </Button>
+        <UpsertEquipmentSheet>
+          <Button>
+            <PlusCircle className="mr-2" />
+            Añadir Equipo
+          </Button>
+        </UpsertEquipmentSheet>
       </PageHeader>
 
       <Card>
@@ -79,23 +76,7 @@ export default async function InventoryManagementPage() {
                     {item.cantidadDisponible} / {item.cantidadTotal}
                   </TableCell>
                   <TableCell>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          aria-haspopup="true"
-                          size="icon"
-                          variant="ghost"
-                        >
-                          <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Menú de acciones</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Acciones</DropdownMenuLabel>
-                        <DropdownMenuItem>Editar</DropdownMenuItem>
-                        <DropdownMenuItem>Eliminar</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <EquipmentActions equipment={item} />
                   </TableCell>
                 </TableRow>
               ))}
