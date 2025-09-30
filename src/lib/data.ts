@@ -3,12 +3,57 @@ import type { Equipment, Rental } from './types';
 export const equipmentData: Equipment[] = [
   {
     id: 'bball-01',
-    name: 'Baloncesto',
+    name: 'Balón de Baloncesto',
     description: 'Balón de baloncesto de tamaño y peso oficial, apto para pistas interiores y exteriores. Ideal para prácticas o partidos de competición.',
     rules: ['Debe ser devuelto al final del día.', 'Para uso exclusivo en las pistas del campus.', 'Informar de cualquier daño al devolverlo.'],
     status: 'Available',
-    category: { id: 'deportes-de-pelota', name: 'Deportes de Pelota' },
+    category: { id: 'baloncesto', name: 'Baloncesto' },
     imageId: '1',
+  },
+  {
+    id: 'bball-hoop-01',
+    name: 'Aro/Canasta Portátil',
+    description: 'Canasta de baloncesto portátil con altura ajustable. Fácil de mover y perfecta para entrenar en cualquier lugar.',
+    rules: ['Asegurar la base con agua o arena antes de usar.', 'No colgarse del aro.'],
+    status: 'Available',
+    category: { id: 'baloncesto', name: 'Baloncesto' },
+    imageId: '19',
+  },
+  {
+    id: 'bball-cones-01',
+    name: 'Conos de Entrenamiento de Baloncesto',
+    description: 'Set de 12 conos de agilidad, ideales para ejercicios de dribbling y velocidad.',
+    rules: ['Devolver el set completo.', 'Limpiar antes de devolver.'],
+    status: 'Available',
+    category: { id: 'baloncesto', name: 'Baloncesto' },
+    imageId: '20',
+  },
+  {
+    id: 'bball-stopwatch-01',
+    name: 'Cronómetro Deportivo',
+    description: 'Cronómetro digital profesional para medir tiempos en entrenamientos y partidos.',
+    rules: ['Resistente al agua, pero no sumergible.', 'Devolver con su cordón.'],
+    status: 'Available',
+    category: { id: 'baloncesto', name: 'Baloncesto' },
+    imageId: '21',
+  },
+  {
+    id: 'bball-training-eq-01',
+    name: 'Equipo de Entrenamiento de Agilidad',
+    description: 'Set que incluye escalera de agilidad, vallas pequeñas y bandas de resistencia.',
+    rules: ['Devolver todos los componentes en su bolsa de transporte.'],
+    status: 'Rented',
+    category: { id: 'baloncesto', name: 'Baloncesto' },
+    imageId: '22',
+  },
+  {
+    id: 'bball-ref-eq-01',
+    name: 'Silbato y Equipo de Arbitraje',
+    description: 'Set de árbitro con silbato, tarjetas y manual de reglas.',
+    rules: ['Uso exclusivo para arbitrar partidos.', 'Devolver todos los elementos.'],
+    status: 'Available',
+    category: { id: 'baloncesto', name: 'Baloncesto' },
+    imageId: '23',
   },
   {
     id: 'traket-01',
@@ -153,4 +198,7 @@ export const rentalHistoryData: Rental[] = [
   { id: 'r-003', equipmentId: 'bball-01', equipmentName: 'Baloncesto', studentName: 'Sam Lee', rentalDate: new Date('2024-05-09'), returnDate: new Date('2024-05-10') },
   { id: 'r-005', equipmentId: 'vball-01', equipmentName: 'Voleibol', studentName: 'Ben Carter', rentalDate: new Date('2024-05-07'), returnDate: new Date('2024-05-07') },
   { id: 'r-006', equipmentId: 'fball-ref-01', equipmentName: 'Equipo de Arbitraje', studentName: 'Chloe Davis', rentalDate: new Date('2024-05-11'), returnDate: null },
+  { id: 'r-007', equipmentId: 'bball-training-eq-01', equipmentName: 'Equipo de Entrenamiento de Agilidad', studentName: 'John Doe', rentalDate: new Date('2024-05-12'), returnDate: null },
 ];
+
+    
