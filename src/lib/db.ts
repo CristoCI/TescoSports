@@ -1,8 +1,15 @@
 import mysql from 'mysql2/promise';
+
+// --- DATABASE CONNECTION (DISABLED FOR DEMO) ---
+
+// La conexión a la base de datos está deshabilitada en este modo de demostración.
+// Para habilitarla, descomenta este bloque y asegúrate de que las variables de
+// entorno en `.env` sean correctas.
+
+/*
 import 'dotenv/config';
 
 declare global {
-  // eslint-disable-next-line no-var
   var __dbPool: mysql.Pool | undefined;
 }
 
@@ -19,7 +26,6 @@ const pool =
     queueLimit: 0,
   }));
 
-// Función para ejecutar consultas
 export async function query(sql: string, params: any[]) {
   try {
     const [results] = await pool.execute(sql, params);
@@ -55,3 +61,12 @@ export async function query(sql: string, params: any[]) {
 })();
 
 export default pool;
+*/
+
+// Función de consulta simulada para modo de demostración
+export async function query(sql: string, params: any[]) {
+  console.warn('La consulta a la base de datos está deshabilitada en el modo de demostración.');
+  console.log('SQL:', sql);
+  console.log('Params:', params);
+  return Promise.resolve([]);
+}
