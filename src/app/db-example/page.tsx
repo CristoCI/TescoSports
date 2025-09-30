@@ -2,7 +2,6 @@ import { PageHeader } from '@/components/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { getUsers } from '@/lib/data';
 import type { User } from '@/lib/types';
-import 'dotenv/config'
 
 export default async function DbExamplePage() {
   let users: User[] = [];
