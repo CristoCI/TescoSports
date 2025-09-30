@@ -290,63 +290,74 @@ const SidebarRail = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<"button">
 >(({ className, ...props }, ref) => {
-  const { toggleSidebar } = useSidebar()
-  const isResizing = React.useRef(false)
+  const { toggleSidebar } = useSidebar();
+  const isResizing = React.useRef(false);
+  const [isMounted, setIsMounted] = React.useState(false);
 
   React.useEffect(() => {
-    const PANE_MIN_WIDTH = 200
-    const PANE_MAX_WIDTH = 500
+    setIsMounted(true);
+  }, []);
+
+  React.useEffect(() => {
+    if (!isMounted) return;
+
+    const PANE_MIN_WIDTH = 200;
+    const PANE_MAX_WIDTH = 500;
 
     const handleMouseMove = (e: MouseEvent) => {
       if (!isResizing.current) {
-        return
+        return;
       }
 
-      const parent = (e.target as HTMLElement)?.closest(".group")
-      const side = parent?.getAttribute("data-side")
+      const parent = (e.target as HTMLElement)?.closest(".group");
+      const side = parent?.getAttribute("data-side");
 
       const newWidth =
         side === "right"
           ? document.body.offsetWidth - e.clientX
-          : e.clientX - parent!.getBoundingClientRect().left
+          : e.clientX - parent!.getBoundingClientRect().left;
 
       if (newWidth > PANE_MIN_WIDTH && newWidth < PANE_MAX_WIDTH) {
-        parent!.style.setProperty("--sidebar-width", `${newWidth}px`)
+        parent!.style.setProperty("--sidebar-width", `${newWidth}px`);
       }
-    }
+    };
 
     const handleMouseUp = () => {
       if (!isResizing.current) {
-        return
+        return;
       }
 
-      isResizing.current = false
-      document.body.style.cursor = ""
-      document.removeEventListener("mousemove", handleMouseMove)
-      document.removeEventListener("mouseup", handleMouseUp)
-    }
+      isResizing.current = false;
+      document.body.style.cursor = "";
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseup", handleMouseUp);
+    };
 
     const handleMouseDown = (e: MouseEvent) => {
       if (e.button !== 0) {
-        return
+        return;
       }
 
-      e.preventDefault()
-      isResizing.current = true
-      document.body.style.cursor = "col-resize"
-      document.addEventListener("mousemove", handleMouseMove)
-      document.addEventListener("mouseup", handleMouseUp)
-    }
+      e.preventDefault();
+      isResizing.current = true;
+      document.body.style.cursor = "col-resize";
+      document.addEventListener("mousemove", handleMouseMove);
+      document.addEventListener("mouseup", handleMouseUp);
+    };
 
-    const rail = document.querySelector('[data-sidebar="rail"]')
-    rail?.addEventListener("mousedown", handleMouseDown)
+    const rail = document.querySelector('[data-sidebar="rail"]');
+    rail?.addEventListener("mousedown", handleMouseDown);
 
     return () => {
-      rail?.removeEventListener("mousedown", handleMouseDown)
-      document.removeEventListener("mousemove", handleMouseMove)
-      document.removeEventListener("mouseup", handleMouseUp)
-    }
-  }, [])
+      rail?.removeEventListener("mousedown", handleMouseDown);
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, [isMounted]);
+
+  if (!isMounted) {
+    return null;
+  }
 
   return (
     <button
@@ -367,8 +378,8 @@ const SidebarRail = React.forwardRef<
       )}
       {...props}
     />
-  )
-})
+  );
+});
 SidebarRail.displayName = "SidebarRail"
 
 const SidebarInset = React.forwardRef<
@@ -820,5 +831,3 @@ export {
   SidebarTrigger,
   useSidebar,
 }
-
-    
