@@ -6,7 +6,10 @@ export interface Equipment {
   description: string;
   rules: string[];
   status: EquipmentStatus;
-  category: string;
+  category: {
+    id: string;
+    name: string;
+  };
   imageId: string;
 }
 

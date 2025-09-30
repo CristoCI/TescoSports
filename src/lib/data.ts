@@ -7,17 +7,8 @@ export const equipmentData: Equipment[] = [
     description: 'Balón de baloncesto de tamaño y peso oficial, apto para pistas interiores y exteriores. Ideal para prácticas o partidos de competición.',
     rules: ['Debe ser devuelto al final del día.', 'Para uso exclusivo en las pistas del campus.', 'Informar de cualquier daño al devolverlo.'],
     status: 'Available',
-    category: 'Deportes de Pelota',
+    category: { id: 'deportes-de-pelota', name: 'Deportes de Pelota' },
     imageId: '1',
-  },
-  {
-    id: 'fball-01',
-    name: 'Balón de Fútbol Americano',
-    description: 'Balón de fútbol americano de tamaño reglamentario. Perfecto para un partido de lanzamiento o un partido completo.',
-    rules: ['Debe ser devuelto al final del día.', 'Para uso exclusivo en los campos del campus.'],
-    status: 'Rented',
-    category: 'Fútbol Americano',
-    imageId: '2',
   },
   {
     id: 'vball-01',
@@ -25,7 +16,7 @@ export const equipmentData: Equipment[] = [
     description: 'Balón de voleibol de tacto suave para jugar en la playa o en interiores. Ligero y fácil de manejar.',
     rules: ['Debe ser devuelto al final del día.', 'Limpiar la arena antes de devolverlo.'],
     status: 'Available',
-    category: 'Deportes de Pelota',
+    category: { id: 'deportes-de-pelota', name: 'Deportes de Pelota' },
     imageId: '3',
   },
   {
@@ -34,7 +25,7 @@ export const equipmentData: Equipment[] = [
     description: 'Una raqueta de tenis equilibrada para jugadores de todos los niveles. Viene con una funda protectora.',
     rules: ['Las pelotas de tenis se alquilan por separado.', 'Informar inmediatamente de cualquier cuerda rota.'],
     status: 'Available',
-    category: 'Deportes de Raqueta',
+    category: { id: 'deportes-de-raqueta', name: 'Deportes de Raqueta' },
     imageId: '4',
   },
   {
@@ -43,8 +34,17 @@ export const equipmentData: Equipment[] = [
     description: 'Un set completo de ping pong que incluye dos raquetas y tres pelotas. Perfecto para partidos rápidos y recreativos.',
     rules: ['Devolver todas las pelotas.', 'Informar de cualquier daño en las raquetas.'],
     status: 'Available',
-    category: 'Deportes de Raqueta',
+    category: { id: 'deportes-de-raqueta', name: 'Deportes de Raqueta' },
     imageId: '7',
+  },
+  {
+    id: 'fball-01',
+    name: 'Balón de Fútbol Americano',
+    description: 'Balón de fútbol americano de tamaño reglamentario. Perfecto para un partido de lanzamiento o un partido completo.',
+    rules: ['Debe ser devuelto al final del día.', 'Para uso exclusivo en los campos del campus.'],
+    status: 'Rented',
+    category: { id: 'futbol-americano', name: 'Fútbol Americano' },
+    imageId: '2',
   },
   {
     id: 'fball-helmet-01',
@@ -52,7 +52,7 @@ export const equipmentData: Equipment[] = [
     description: 'Casco con protección facial para máxima seguridad durante el juego. Ajustable a varias tallas.',
     rules: ['Uso obligatorio en entrenamientos y partidos.', 'Reportar cualquier signo de daño estructural.'],
     status: 'Available',
-    category: 'Fútbol Americano',
+    category: { id: 'futbol-americano', name: 'Fútbol Americano' },
     imageId: '8',
   },
   {
@@ -61,7 +61,7 @@ export const equipmentData: Equipment[] = [
     description: 'Set completo de hombreras y protecciones para torso y piernas. Esencial para juego de contacto.',
     rules: ['Debe ser devuelto limpio.', 'Asegurarse de que todas las piezas están presentes al devolver.'],
     status: 'Available',
-    category: 'Fútbol Americano',
+    category: { id: 'futbol-americano', name: 'Fútbol Americano' },
     imageId: '9',
   },
   {
@@ -70,7 +70,7 @@ export const equipmentData: Equipment[] = [
     description: 'Maniquí de entrenamiento pesado para practicar tacleos y bloqueos de forma segura.',
     rules: ['Para ser utilizado únicamente en los campos de entrenamiento designados.', 'No golpear con objetos que no sean equipo de protección.'],
     status: 'Available',
-    category: 'Fútbol Americano',
+    category: { id: 'futbol-americano', name: 'Fútbol Americano' },
     imageId: '10',
   },
   {
@@ -79,7 +79,7 @@ export const equipmentData: Equipment[] = [
     description: 'Set de 20 conos de agilidad para ejercicios de entrenamiento, drills y delimitación de campo.',
     rules: ['Devolver el set completo.', 'Limpiar antes de devolver.'],
     status: 'Available',
-    category: 'Fútbol Americano',
+    category: { id: 'futbol-americano', name: 'Fútbol Americano' },
     imageId: '11',
   },
   {
@@ -88,7 +88,7 @@ export const equipmentData: Equipment[] = [
     description: 'Equipo completo para dos equipos, incluyendo cinturones y banderas. Ideal para partidos sin contacto.',
     rules: ['Asegurarse de que todos los cinturones y banderas están presentes al devolver.'],
     status: 'Available',
-    category: 'Fútbol Americano',
+    category: { id: 'futbol-americano', name: 'Fútbol Americano' },
     imageId: '12',
   },
   {
@@ -97,7 +97,7 @@ export const equipmentData: Equipment[] = [
     description: 'Incluye silbato, pañuelo de penalización y chaleco de árbitro. Para arbitrar partidos de forma oficial.',
     rules: ['Devolver todos los componentes del set.'],
     status: 'Rented',
-    category: 'Fútbol Americano',
+    category: { id: 'futbol-americano', name: 'Fútbol Americano' },
     imageId: '13',
   },
 ];
