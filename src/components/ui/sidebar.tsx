@@ -24,7 +24,17 @@ const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
 const SIDEBAR_WIDTH = "18rem"
 const SIDEBAR_WIDTH_MOBILE = "18rem"
 const SIDEBAR_WIDTH_ICON = "3rem"
-const SIDEBAR_KEYBOARD_SHORTCUT = "b"
+
+// Función helper para leer cookies en el cliente de forma síncrona
+function getCookieValue(name: string): string | null {
+  if (typeof document === "undefined") return null
+  
+  const cookie = document.cookie
+    .split(";")
+    .find((c) => c.trim().startsWith(`${name}=`))
+  
+  return cookie ? cookie.split("=")[1] : null
+}
 
 type SidebarContext = {
   state: "expanded" | "collapsed"
@@ -70,21 +80,23 @@ const SidebarProvider = React.forwardRef<
     const isMobile = useIsMobile()
     const [openMobile, setOpenMobile] = React.useState(false)
 
-    // This is the internal state of the sidebar.
-    // We use openProp and setOpenProp for control from outside the component.
-    const [_open, _setOpen] = React.useState(defaultOpen)
-    const open = openProp ?? _open
-
-    React.useEffect(() => {
-      const cookie = document.cookie
-        .split(";")
-        .find((c) => c.trim().startsWith(`${SIDEBAR_COOKIE_NAME}=`))
-      if (cookie) {
-        const value = cookie.split("=")[1]
-        _setOpen(value === "true")
+    // 🔧 SOLUCIÓN: Leer la cookie durante la inicialización del estado
+    // Esto asegura que el valor inicial sea consistente
+    const [_open, _setOpen] = React.useState(() => {
+      // En el servidor, siempre usar defaultOpen
+      if (typeof window === "undefined") {
+        return defaultOpen
       }
-    }, [])
-
+      
+      // En el cliente, intentar leer la cookie inmediatamente
+      const cookieValue = getCookieValue(SIDEBAR_COOKIE_NAME)
+      if (cookieValue !== null) {
+        return cookieValue === "true"
+      }
+      
+      return defaultOpen
+    })
+    const open = openProp ?? _open
 
     const setOpen = React.useCallback(
       (value: boolean | ((value: boolean) => boolean)) => {
@@ -95,8 +107,10 @@ const SidebarProvider = React.forwardRef<
           _setOpen(openState)
         }
 
-        // This sets the cookie to keep the sidebar state.
-        document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
+        // Solo actualizar cookie en el cliente
+        if (typeof document !== "undefined") {
+          document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
+        }
       },
       [setOpenProp, open]
     )
