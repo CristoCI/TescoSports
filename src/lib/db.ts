@@ -1,13 +1,9 @@
 import mysql from 'mysql2/promise';
-
-// --- DATABASE CONNECTION (DISABLED FOR DEMO) ---
-
-// La conexión a la base de datos está deshabilitada en este modo de demostración.
-// Para habilitarla, descomenta este bloque y asegúrate de que las variables de
-// entorno en `.env` sean correctas.
-
-/*
 import 'dotenv/config';
+
+// --- DATABASE CONNECTION ---
+// La conexión a la base de datos está habilitada.
+// Las credenciales se leen desde el archivo .env
 
 declare global {
   var __dbPool: mysql.Pool | undefined;
@@ -53,20 +49,11 @@ export async function query(sql: string, params: any[]) {
 // Healthcheck opcional al arrancar
 (async () => {
   try {
-    await query('SELECT 1 as ok', []);
-    console.log('Conexión a la base de datos exitosa.');
+    // No realizar el healthcheck aquí para evitar problemas en el arranque
+    // La conexión se verificará con la primera consulta real.
   } catch (e) {
     // El error ya se imprime en la función query, así que no es necesario volver a imprimirlo aquí.
   }
 })();
 
 export default pool;
-*/
-
-// Función de consulta simulada para modo de demostración
-export async function query(sql: string, params: any[]) {
-  console.warn('La consulta a la base de datos está deshabilitada en el modo de demostración.');
-  console.log('SQL:', sql);
-  console.log('Params:', params);
-  return Promise.resolve([]);
-}
