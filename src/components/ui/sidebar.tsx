@@ -21,7 +21,7 @@ import {
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
-const SIDEBAR_WIDTH = "16rem"
+const SIDEBAR_WIDTH = "18rem"
 const SIDEBAR_WIDTH_MOBILE = "18rem"
 const SIDEBAR_WIDTH_ICON = "3rem"
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
@@ -252,6 +252,7 @@ const Sidebar = React.forwardRef<
           >
             {children}
           </div>
+          <SidebarRail />
         </div>
       </div>
     )
@@ -290,6 +291,62 @@ const SidebarRail = React.forwardRef<
   React.ComponentProps<"button">
 >(({ className, ...props }, ref) => {
   const { toggleSidebar } = useSidebar()
+  const isResizing = React.useRef(false)
+
+  React.useEffect(() => {
+    const PANE_MIN_WIDTH = 200
+    const PANE_MAX_WIDTH = 500
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!isResizing.current) {
+        return
+      }
+
+      const parent = (e.target as HTMLElement)?.closest(".group")
+      const side = parent?.getAttribute("data-side")
+
+      const newWidth =
+        side === "right"
+          ? document.body.offsetWidth - e.clientX
+          : e.clientX - parent!.getBoundingClientRect().left
+
+      if (newWidth > PANE_MIN_WIDTH && newWidth < PANE_MAX_WIDTH) {
+        parent!.style.setProperty("--sidebar-width", `${newWidth}px`)
+      }
+    }
+
+    const handleMouseUp = () => {
+      if (!isResizing.current) {
+        return
+      }
+
+      isResizing.current = false
+      document.body.style.cursor = ""
+      document.removeEventListener("mousemove", handleMouseMove)
+      document.removeEventListener("mouseup", handleMouseUp)
+    }
+
+    const handleMouseDown = (e: MouseEvent) => {
+      if (e.button !== 0) {
+        return
+      }
+
+      e.preventDefault()
+      isResizing.current = true
+      document.body.style.cursor = "col-resize"
+      document.addEventListener("mousemove", handleMouseMove)
+      document.addEventListener("mouseup", handleMouseUp)
+    }
+
+    const rail = document.querySelector('[data-sidebar="rail"]')
+    rail?.addEventListener("mousedown", handleMouseDown)
+
+    return () => {
+      rail?.removeEventListener("mousedown", handleMouseDown)
+      document.removeEventListener("mousemove", handleMouseMove)
+      document.removeEventListener("mouseup", handleMouseUp)
+    }
+  }, [])
 
   return (
     <button
@@ -297,7 +354,7 @@ const SidebarRail = React.forwardRef<
       data-sidebar="rail"
       aria-label="Toggle Sidebar"
       tabIndex={-1}
-      onClick={toggleSidebar}
+      onDoubleClick={toggleSidebar}
       title="Toggle Sidebar"
       className={cn(
         "absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear after:absolute after:inset-y-0 after:left-1/2 after:w-[2px] hover:after:bg-sidebar-border group-data-[side=left]:-right-4 group-data-[side=right]:left-0 sm:flex",
@@ -763,3 +820,5 @@ export {
   SidebarTrigger,
   useSidebar,
 }
+
+    
