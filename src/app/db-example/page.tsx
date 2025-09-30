@@ -52,7 +52,7 @@ VALUES (?, ?, ?, ?, ?);
       <div className="grid gap-8 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>SELECT de `usuarios`</CardTitle>
+            <CardTitle>SELECT de 'usuarios'</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground mb-4">
@@ -66,7 +66,7 @@ VALUES (?, ?, ?, ?, ?);
         
         <Card>
           <CardHeader>
-            <CardTitle>INSERT en `rentas`</CardTitle>
+            <CardTitle>INSERT en 'rentas'</CardTitle>
           </CardHeader>
           <CardContent>
              <p className="text-sm text-muted-foreground mb-4">

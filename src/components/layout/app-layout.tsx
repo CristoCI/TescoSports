@@ -2,6 +2,7 @@
 
 import { SidebarProvider, SidebarInset, SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 import { MainSidebar } from '@/components/layout/main-sidebar';
+import { Breadcrumbs } from './breadcrumbs';
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   
@@ -9,10 +10,13 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <MainSidebar />
       <SidebarInset>
-         <div className="p-2 md:hidden fixed top-0 left-0 z-20">
-          <SidebarTrigger />
-        </div>
-        <div className="p-4 pt-12 md:pt-4">{children}</div>
+        <header className="flex items-center gap-2 border-b bg-background/50 backdrop-blur-sm p-2 sticky top-0 z-10">
+          <div className="md:hidden">
+            <SidebarTrigger />
+          </div>
+          <Breadcrumbs />
+        </header>
+        <div className="p-4">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );
