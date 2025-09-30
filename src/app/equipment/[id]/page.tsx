@@ -18,7 +18,7 @@ export default function EquipmentDetailsPage({ params }: { params: { id: string 
   const placeholder = PlaceHolderImages.find((p) => p.id === equipment.imageId);
 
   return (
-    <main className="container mx-auto px-4 py-8">
+    <>
       <PageHeader title={equipment.name} />
 
       <div className="grid md:grid-cols-2 gap-8">
@@ -56,6 +56,6 @@ export default function EquipmentDetailsPage({ params }: { params: { id: string 
           <EquipmentReservationCard equipmentStatus={equipment.status} />
         </div>
       </div>
-    </main>
+    </>
   );
 }

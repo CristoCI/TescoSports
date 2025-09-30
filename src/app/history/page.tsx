@@ -14,7 +14,7 @@ import Link from 'next/link';
 
 export default function RentalHistoryPage() {
   return (
-    <main className="container mx-auto px-4 py-8">
+    <>
       <PageHeader
         title="Historial de Alquileres"
         description="Un registro de todos los alquileres de equipos pasados y actuales."
@@ -55,6 +55,6 @@ export default function RentalHistoryPage() {
           </Table>
         </CardContent>
       </Card>
-    </main>
+    </>
   );
 }

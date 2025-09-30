@@ -36,7 +36,7 @@ export function MainSidebar() {
       <SidebarHeader>
         <div className="flex items-center justify-between">
             <Logo />
-            <SidebarTrigger />
+            <SidebarTrigger className='hidden md:flex' />
         </div>
       </SidebarHeader>
       <SidebarContent>

@@ -18,7 +18,7 @@ export default function InventoryIntelligencePage() {
   const { historicalUsage, currentInventory } = generateSampleData();
   
   return (
-    <main className="container mx-auto px-4 py-8">
+    <>
       <PageHeader
         title="Inteligencia de Inventario"
         description="Proporcione datos históricos para recibir sugerencias de inventario impulsadas por IA."
@@ -27,6 +27,6 @@ export default function InventoryIntelligencePage() {
         sampleHistoricalData={historicalUsage}
         sampleInventoryData={currentInventory}
       />
-    </main>
+    </>
   );
 }

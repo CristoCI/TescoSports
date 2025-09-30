@@ -11,7 +11,7 @@ export default async function DbExamplePage() {
   let error: string | null = null;
 
   return (
-    <main className="container mx-auto px-4 py-8">
+    <>
       <PageHeader
         title="Ejemplo de Base de Datos"
         description="Ejemplos de cómo realizar consultas a la base de datos MySQL."
@@ -59,6 +59,6 @@ export default async function DbExamplePage() {
           </CardContent>
         </Card>
       </div>
-    </main>
+    </>
   );
 }

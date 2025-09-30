@@ -18,7 +18,7 @@ export default function AdminDashboardPage() {
   const availableItems = totalEquipment - rentedItems;
 
   return (
-    <main className="container mx-auto px-4 py-8">
+    <>
       <PageHeader
         title="Panel de Administración"
         description="Gestiona el inventario y obtén información sobre el uso del equipo."
@@ -87,6 +87,6 @@ export default function AdminDashboardPage() {
           </CardFooter>
         </Card>
       </div>
-    </main>
+    </>
   );
 }

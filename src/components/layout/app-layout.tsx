@@ -1,17 +1,19 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
-import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
+import { SidebarProvider, SidebarInset, SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 import { MainSidebar } from '@/components/layout/main-sidebar';
-import { useAuth } from '@/hooks/use-auth';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
+  
   return (
     <SidebarProvider>
       <MainSidebar />
-      <SidebarInset className="bg-background">{children}</SidebarInset>
+      <SidebarInset>
+         <div className="p-2 md:hidden fixed top-0 left-0 z-20">
+          <SidebarTrigger />
+        </div>
+        <div className="p-4 pt-12 md:pt-4">{children}</div>
+      </SidebarInset>
     </SidebarProvider>
   );
 }
