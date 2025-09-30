@@ -65,15 +65,6 @@ export const equipmentData: Equipment[] = [
     imageId: '4',
   },
   {
-    id: 'pingpong-01',
-    name: 'Set de Ping Pong',
-    description: 'Un set completo de ping pong que incluye dos raquetas y tres pelotas. Perfecto para partidos rápidos y recreativos.',
-    rules: ['Devolver todas las pelotas.', 'Informar de cualquier daño en las raquetas.'],
-    status: 'Available',
-    category: { id: 'deportes-de-raqueta', name: 'Deportes de Raqueta' },
-    imageId: '7',
-  },
-  {
     id: 'fball-01',
     name: 'Balón de Fútbol Americano',
     description: 'Balón de fútbol americano de tamaño reglamentario. Perfecto para un partido de lanzamiento o un partido completo.',
@@ -189,6 +180,69 @@ export const equipmentData: Equipment[] = [
     status: 'Available',
     category: { id: 'voleibol', name: 'Voleibol' },
     imageId: '18',
+  },
+  {
+    id: 'pp-table-01',
+    name: 'Mesa de Ping Pong Profesional',
+    description: 'Mesa de tamaño reglamentario para competición, con superficie de juego de alta calidad.',
+    rules: ['Se requiere un espacio amplio para su instalación.', 'Devolver con la red desmontada.'],
+    status: 'Available',
+    category: { id: 'ping-pong', name: 'Ping Pong' },
+    imageId: '24',
+  },
+  {
+    id: 'pp-racket-01',
+    name: 'Raquetas/Paletas de Ping Pong',
+    description: 'Set de dos raquetas de nivel intermedio, ideales para mejorar el control y la velocidad.',
+    rules: ['Informar de cualquier daño en la goma.', 'Devolver en su estuche.'],
+    status: 'Available',
+    category: { id: 'ping-pong', name: 'Ping Pong' },
+    imageId: '25',
+  },
+  {
+    id: 'pp-balls-01',
+    name: 'Pelotas de Ping Pong (Caja de 12)',
+    description: 'Caja con 12 pelotas de 3 estrellas, perfectas para entrenamiento y competición.',
+    rules: ['Devolver la caja con todas las pelotas posibles.', 'Reportar si se rompen durante el juego.'],
+    status: 'Available',
+    category: { id: 'ping-pong', name: 'Ping Pong' },
+    imageId: '26',
+  },
+  {
+    id: 'pp-net-01',
+    name: 'Red y Soportes para Ping Pong',
+    description: 'Set de red y soportes de fácil instalación, compatible con la mayoría de las mesas.',
+    rules: ['Ajustar la tensión de la red correctamente.', 'No tirar de la red.'],
+    status: 'Available',
+    category: { id: 'ping-pong', name: 'Ping Pong' },
+    imageId: '27',
+  },
+  {
+    id: 'pp-robot-01',
+    name: 'Robot Lanzapelotas',
+    description: 'Robot para entrenamiento individual que puede lanzar pelotas con diferentes efectos y velocidades.',
+    rules: ['Requiere supervisión para su primer uso.', 'Utilizar solo pelotas de ping pong.'],
+    status: 'Rented',
+    category: { id: 'ping-pong', name: 'Ping Pong' },
+    imageId: '28',
+  },
+  {
+    id: 'pp-scoreboard-01',
+    name: 'Marcador de Ping Pong',
+    description: 'Marcador manual de sobremesa para llevar la puntuación de los partidos.',
+    rules: ['Fácil de transportar y usar.', 'Devolver con todos los números intactos.'],
+    status: 'Available',
+    category: { id: 'ping-pong', name: 'Ping Pong' },
+    imageId: '29',
+  },
+  {
+    id: 'pp-barriers-01',
+    name: 'Barreras Protectoras',
+    description: 'Set de 4 barreras para delimitar el área de juego y evitar que las pelotas se alejen.',
+    rules: ['Colocar a una distancia segura de la mesa.', 'Devolver en su bolsa de transporte.'],
+    status: 'Available',
+    category: { id: 'ping-pong', name: 'Ping Pong' },
+    imageId: '30',
   }
 ];
 
@@ -199,6 +253,7 @@ export const rentalHistoryData: Rental[] = [
   { id: 'r-005', equipmentId: 'vball-01', equipmentName: 'Voleibol', studentName: 'Ben Carter', rentalDate: new Date('2024-05-07'), returnDate: new Date('2024-05-07') },
   { id: 'r-006', equipmentId: 'fball-ref-01', equipmentName: 'Equipo de Arbitraje', studentName: 'Chloe Davis', rentalDate: new Date('2024-05-11'), returnDate: null },
   { id: 'r-007', equipmentId: 'bball-training-eq-01', equipmentName: 'Equipo de Entrenamiento de Agilidad', studentName: 'John Doe', rentalDate: new Date('2024-05-12'), returnDate: null },
+  { id: 'r-008', equipmentId: 'pp-robot-01', equipmentName: 'Robot Lanzapelotas', studentName: 'Emily White', rentalDate: new Date('2024-05-13'), returnDate: null },
 ];
 
     
