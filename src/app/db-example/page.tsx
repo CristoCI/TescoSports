@@ -10,6 +10,26 @@ export default async function DbExamplePage() {
   ];
   let error: string | null = null;
 
+  const insertQuery = `
+INSERT INTO rentas (
+  equipmentId, 
+  equipmentName, 
+  studentName, 
+  rentalDate, 
+  returnDate
+) 
+VALUES (?, ?, ?, ?, ?);
+  `.trim();
+
+  const queryParams = [
+    'bball-01',
+    'Balón de Baloncesto',
+    'Estudiante de Ejemplo',
+    new Date().toISOString().slice(0, 10), // Formato YYYY-MM-DD
+    null
+  ];
+
+
   return (
     <>
       <PageHeader
@@ -49,11 +69,18 @@ export default async function DbExamplePage() {
           </CardHeader>
           <CardContent>
              <p className="text-sm text-muted-foreground mb-4">
-              El ejemplo de INSERT ha sido eliminado ya que no hay un sistema de inicio de sesión activo para asociar usuarios a las rentas.
+              A continuación se muestra un ejemplo de la consulta SQL para insertar un nuevo alquiler. No se ejecuta realmente para evitar errores, ya que no hay un sistema de usuarios activo.
             </p>
+            <h3 className="font-semibold mb-2 mt-4">Consulta SQL:</h3>
             <pre className="bg-muted p-4 rounded-lg overflow-x-auto">
               <code>
-                {'Ejemplo de INSERT deshabilitado.'}
+                {insertQuery}
+              </code>
+            </pre>
+            <h3 className="font-semibold mb-2 mt-4">Parámetros:</h3>
+            <pre className="bg-muted p-4 rounded-lg overflow-x-auto">
+              <code>
+                {JSON.stringify(queryParams, null, 2)}
               </code>
             </pre>
           </CardContent>
