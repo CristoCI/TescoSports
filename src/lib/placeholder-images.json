@@ -29,6 +29,42 @@
       "description": "A ping pong paddle and ball on a table.",
       "imageUrl": "https://images.unsplash.com/photo-1646978567314-32cfd5a8854e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwaW5nJTIwcG9uZ3xlbnwwfHx8fDE3NTkxNjIzMTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "ping pong"
+    },
+    {
+      "id": "8",
+      "description": "American football helmet on a bench.",
+      "imageUrl": "https://images.unsplash.com/photo-1634269093262-4da36a033781?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmb290YmFsbCUyMGhlbG1ldHxlbnwwfHx8fDE3NTkxOTY2ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "football helmet"
+    },
+    {
+      "id": "9",
+      "description": "American football shoulder pads in a locker room.",
+      "imageUrl": "https://images.unsplash.com/photo-1742320681799-dc7c26fa138f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzaG91bGRlciUyMHBhZHN8ZW58MHx8fHwxNzU5MTk2NjgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shoulder pads"
+    },
+    {
+      "id": "10",
+      "description": "A football tackling dummy on a practice field.",
+      "imageUrl": "https://images.unsplash.com/photo-1629898593522-43acb3a7f81a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0YWNrbGluZyUyMGR1bW15fGVufDB8fHx8MTc1OTE5NjY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tackling dummy"
+    },
+    {
+      "id": "11",
+      "description": "Orange training cones on a green grass field.",
+      "imageUrl": "https://images.unsplash.com/photo-1709992263008-cf8a5151920e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0cmFpbmluZyUyMGNvbmVzfGVufDB8fHx8MTc1OTE5NjY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "training cones"
+    },
+    {
+      "id": "12",
+      "description": "A set of flag football belts and flags.",
+      "imageUrl": "https://images.unsplash.com/photo-1508355991726-ebd81e4802f7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmbGFnJTIwZm9vdGJhbGx8ZW58MHx8fHwxNzU5MTk2NjgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "flag football"
+    },
+    {
+      "id": "13",
+      "description": "A referee's whistle and yellow penalty flag on a field.",
+      "imageUrl": "https://images.unsplash.com/photo-1693479310981-bd5c8fa24461?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxyZWZlcmVlJTIwZXF1aXBtZW50fGVufDB8fHx8MTc1OTE5NjY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "referee equipment"
     }
   ]
 }
