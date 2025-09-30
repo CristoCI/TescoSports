@@ -19,12 +19,6 @@
       "imageHint": "volleyball beach"
     },
     {
-      "id": "4",
-      "description": "A tennis racket and ball on a court.",
-      "imageUrl": "https://images.unsplash.com/photo-1602211844066-d3bb556e983b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0ZW5uaXMlMjByYWNrZXR8ZW58MHx8fHwxNzU5MDUwMzM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "tennis racket"
-    },
-    {
       "id": "8",
       "description": "American football helmet on a bench.",
       "imageUrl": "https://images.unsplash.com/photo-1634269093262-4da36a033781?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmb290YmFsbCUyMGhlbG1ldHxlbnwwfHx8fDE3NTkxOTY2ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
