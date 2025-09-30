@@ -23,13 +23,18 @@ export async function query(sql: string, params: any[]) {
         return results;
     } catch (err) {
         const e = err as any;
-        console.error('Error en la consulta a la base de datos:', {
-            code: e?.code,
-            errno: e?.errno,
-            sqlState: e?.sqlState,
-            sqlMessage: e?.sqlMessage,
-            sql: e?.sql,
-        });
+        
+        if (e.code === 'ECONNREFUSED') {
+            console.error('Error de conexión a la base de datos: La conexión fue rechazada. Asegúrate de que la base de datos esté en funcionamiento y que las credenciales en el archivo .env sean correctas.');
+        } else {
+            console.error('Error en la consulta a la base de datos:', {
+                code: e?.code,
+                errno: e?.errno,
+                sqlState: e?.sqlState,
+                sqlMessage: e?.sqlMessage,
+                sql: e?.sql,
+            });
+        }
         throw e;
     }
 }
@@ -41,7 +46,7 @@ export async function query(sql: string, params: any[]) {
     console.log('Conexión a la base de datos exitosa.');
   }
   catch (e) {
-    console.error('Fallo en el healthcheck de la base de datos:', e);
+    // El error ya se imprime en la función query, así que no es necesario volver a imprimirlo aquí.
   }
 })();
 
