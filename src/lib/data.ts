@@ -1,3 +1,4 @@
+
 import type { Equipment, Rental } from './types';
 
 export const equipmentData: Equipment[] = [
@@ -234,6 +235,96 @@ export const equipmentData: Equipment[] = [
     status: 'Available',
     category: { id: 'ping-pong', name: 'Ping Pong' },
     imageId: '30',
+  },
+  {
+    id: 'soccer-ball-01',
+    name: 'Balones de Fútbol (Varios Tamaños)',
+    description: 'Balones de fútbol de alta calidad, disponibles en tamaños 3, 4 y 5 para diferentes edades y niveles de juego.',
+    rules: ['Especificar tamaño al alquilar.', 'Devolver desinflado si se solicita.'],
+    status: 'Available',
+    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
+    imageId: '31',
+  },
+  {
+    id: 'soccer-goals-01',
+    name: 'Porterías de Fútbol (Regulares y Portátiles)',
+    description: 'Disponibles porterías de tamaño reglamentario para campos oficiales y sets de porterías portátiles para entrenamiento.',
+    rules: ['El montaje de porterías regulares requiere asistencia.', 'Las portátiles deben ser devueltas en su bolsa.'],
+    status: 'Available',
+    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
+    imageId: '32',
+  },
+  {
+    id: 'soccer-nets-01',
+    name: 'Redes para Porterías',
+    description: 'Redes de repuesto para porterías de tamaño reglamentario. Material resistente a la intemperie.',
+    rules: ['Verificar que no tengan roturas al devolver.', 'Se entregan en bolsa de transporte.'],
+    status: 'Available',
+    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
+    imageId: '33',
+  },
+  {
+    id: 'soccer-shinguards-01',
+    name: 'Espinilleras/Canilleras',
+    description: 'Espinilleras de protección de varios tamaños. Obligatorias para partidos y entrenamientos con contacto.',
+    rules: ['Devolver limpias.', 'Ajustar correctamente para evitar lesiones.'],
+    status: 'Available',
+    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
+    imageId: '34',
+  },
+  {
+    id: 'soccer-cones-01',
+    name: 'Conos y Platillos de Entrenamiento',
+    description: 'Set completo de conos y platillos para ejercicios de agilidad, regate y tácticos.',
+    rules: ['Devolver el set completo y limpio.', 'Apilar por color y tamaño.'],
+    status: 'Rented',
+    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
+    imageId: '35',
+  },
+  {
+    id: 'soccer-dummies-01',
+    name: 'Dummies/Muñecos para Barrera',
+    description: 'Set de 5 muñecos inflables para practicar tiros libres y tácticas de barrera defensiva.',
+    rules: ['Inflar solo con la bomba proporcionada.', 'No usar en superficies punzantes.'],
+    status: 'Available',
+    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
+    imageId: '36',
+  },
+  {
+    id: 'soccer-ref-kit-01',
+    name: 'Equipos de Arbitraje',
+    description: 'Set de arbitraje completo con tarjetas (amarilla y roja), silbato y banderas para jueces de línea.',
+    rules: ['Devolver todos los componentes.', 'Limpiar el silbato antes de devolver.'],
+    status: 'Available',
+    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
+    imageId: '37',
+  },
+  {
+    id: 'soccer-scoreboard-01',
+    name: 'Marcadores Electrónicos',
+    description: 'Marcador electrónico portátil para llevar el tanteo en partidos. Incluye control remoto.',
+    rules: ['Proteger de la lluvia.', 'Devolver con el control remoto y cargador.'],
+    status: 'Available',
+    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
+    imageId: '38',
+  },
+  {
+    id: 'soccer-inflatable-goals-01',
+    name: 'Porterías Inflables',
+    description: 'Set de dos porterías inflables pequeñas, ideales para partidos infantiles o entrenamientos recreativos.',
+    rules: ['Usar solo en césped o superficies blandas.', 'Desinflar y doblar correctamente.'],
+    status: 'Available',
+    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
+    imageId: '39',
+  },
+  {
+    id: 'soccer-ball-machine-01',
+    name: 'Máquinas Lanzapelotas',
+    description: 'Máquina para entrenamiento de porteros y jugadores, capaz de lanzar balones a diferentes velocidades y con efecto.',
+    rules: ['Requiere supervisión de un entrenador.', 'Utilizar solo balones de fútbol apropiados.'],
+    status: 'Available',
+    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
+    imageId: '40',
   }
 ];
 
@@ -244,6 +335,7 @@ export const rentalHistoryData: Rental[] = [
   { id: 'r-006', equipmentId: 'fball-ref-01', equipmentName: 'Equipo de Arbitraje', studentName: 'Chloe Davis', rentalDate: new Date('2024-05-11'), returnDate: null },
   { id: 'r-007', equipmentId: 'bball-training-eq-01', equipmentName: 'Equipo de Entrenamiento de Agilidad', studentName: 'John Doe', rentalDate: new Date('2024-05-12'), returnDate: null },
   { id: 'r-008', equipmentId: 'pp-robot-01', equipmentName: 'Robot Lanzapelotas', studentName: 'Emily White', rentalDate: new Date('2024-05-13'), returnDate: null },
+  { id: 'r-009', equipmentId: 'soccer-cones-01', equipmentName: 'Conos y Platillos de Entrenamiento', studentName: 'David Green', rentalDate: new Date('2024-05-14'), returnDate: null },
 ];
 
     

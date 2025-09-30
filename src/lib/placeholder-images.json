@@ -155,6 +155,66 @@
       "description": "Protective barriers for a ping pong playing area.",
       "imageUrl": "https://images.unsplash.com/photo-1587620962725-4b28414352a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwcm90ZWN0aXZlJTIwYmFycmlvcnN8ZW58MHx8fHwxNzU5Mjg1MDgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "protective barriers"
+    },
+    {
+      "id": "31",
+      "description": "A soccer ball on a green field.",
+      "imageUrl": "https://images.unsplash.com/photo-1551958214-2d5e23efa6a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2NjZXIlMjBiYWxsfGVufDB8fHx8MTc1OTM2NTg0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soccer ball"
+    },
+    {
+      "id": "32",
+      "description": "A portable soccer goal on a grassy field.",
+      "imageUrl": "https://images.unsplash.com/photo-1599371301073-500a89467652?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2NjZXIlMjBnb2FsfGVufDB8fHx8MTc1OTM2NTg0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soccer goal"
+    },
+    {
+      "id": "33",
+      "description": "Close-up of a soccer goal net.",
+      "imageUrl": "https://images.unsplash.com/photo-1587620962725-4b28414352a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwcm90ZWN0aXZlJTIwYmFycmlvcnN8ZW58MHx8fHwxNzU5Mjg1MDgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "goal net"
+    },
+    {
+      "id": "34",
+      "description": "A pair of soccer shin guards.",
+      "imageUrl": "https://images.unsplash.com/photo-1606925797350-b5d63b2f0b58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaGluJTIwZ3VhcmRzfGVufDB8fHx8MTc1OTM2NTg0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shin guards"
+    },
+    {
+      "id": "35",
+      "description": "Orange and yellow training cones and discs for soccer.",
+      "imageUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2NjZXIlMjB0cmFpbmluZyUyMGNvbmVzfGVufDB8fHx8MTc1OTM2NTg0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "training cones"
+    },
+    {
+      "id": "36",
+      "description": "A free-kick training dummy on a soccer field.",
+      "imageUrl": "https://images.unsplash.com/photo-1522778119026-d647f0596c20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2NjZXIlMjBkdW1teXxlbnwwfHx8fDE3NTkzNjU4NDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "training dummy"
+    },
+    {
+      "id": "37",
+      "description": "A referee's whistle, red card, and yellow card.",
+      "imageUrl": "https://images.unsplash.com/photo-1578940822949-8c4a520c1593?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZWZlcmVlJTIwY2FyZHN8ZW58MHx8fHwxNzU5MzY1ODQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "referee cards"
+    },
+    {
+      "id": "38",
+      "description": "An electronic scoreboard at a sports stadium.",
+      "imageUrl": "https://images.unsplash.com/photo-1542488737-14f10a26b384?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzY29yZWJvYXJkfGVufDB8fHx8MTc1OTI4MjAwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scoreboard"
+    },
+    {
+      "id": "39",
+      "description": "An inflatable soccer goal for kids.",
+      "imageUrl": "https://images.unsplash.com/photo-1527352662598-0d8a437da18c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmZsYXRhYmxlJTIwZ29hbHxlbnwwfHx8fDE3NTkzNjU4NDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "inflatable goal"
+    },
+    {
+      "id": "40",
+      "description": "A soccer ball launching machine on a field.",
+      "imageUrl": "https://images.unsplash.com/photo-1579513296245-5347b2d56dcd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYWxsJTIwbGF1bmNoZXJ8ZW58MHx8fHwxNzU5MjgyMDA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ball launcher"
     }
   ]
 }
