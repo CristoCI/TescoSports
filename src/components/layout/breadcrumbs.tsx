@@ -4,8 +4,6 @@ import React, { Fragment } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Home, ChevronRight } from 'lucide-react';
-import { useSidebar } from '../ui/sidebar';
-import { Button } from '../ui/button';
 import { equipmentData } from '@/lib/data';
 
 const breadcrumbNameMap: { [key: string]: string } = {
@@ -29,7 +27,6 @@ const getEquipmentName = (id: string) => {
 export function Breadcrumbs() {
   const pathname = usePathname();
   const pathSegments = pathname.split('/').filter(segment => segment);
-  const { toggleSidebar, isMobile } = useSidebar();
 
   const getSegmentName = (segment: string, index: number, segments: string[]) => {
     const currentPath = `/${segments.slice(0, index + 1).join('/')}`;
