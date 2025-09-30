@@ -28,23 +28,18 @@ export function Breadcrumbs() {
   const pathname = usePathname();
   const pathSegments = pathname.split('/').filter(segment => segment);
 
-  const breadcrumbSegments = pathSegments.filter(segment => segment !== 'category' && segment !== 'equipment');
-
   const getSegmentName = (segment: string, index: number) => {
-    const originalSegments = pathname.split('/').filter(Boolean);
-    const originalPath = `/${originalSegments.slice(0, index + 1).join('/')}`;
-
-    if (breadcrumbNameMap[originalPath]) {
-      return breadcrumbNameMap[originalPath];
+    const fullPath = `/${pathSegments.slice(0, index + 1).join('/')}`;
+    
+    if (breadcrumbNameMap[fullPath]) {
+      return breadcrumbNameMap[fullPath];
     }
     
-    // Check if the previous original segment was 'category'
-    if (originalSegments[index-1] === 'category') {
+    if (pathSegments[index - 1] === 'category') {
       return getCategoryName(segment);
     }
 
-    // Check if the previous original segment was 'equipment'
-    if (originalSegments[index-1] === 'equipment') {
+    if (pathSegments[index - 1] === 'equipment') {
       return getEquipmentName(segment);
     }
     
@@ -52,8 +47,7 @@ export function Breadcrumbs() {
   };
 
   const getSegmentHref = (index: number) => {
-    const originalSegments = pathname.split('/').filter(Boolean);
-    return `/${originalSegments.slice(0, index + 1).join('/')}`;
+    return `/${pathSegments.slice(0, index + 1).join('/')}`;
   }
 
 
