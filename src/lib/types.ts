@@ -39,3 +39,10 @@ export interface Rental {
   equipmentName?: string;
   studentName?: string;
 }
+
+export type Category = {
+    id: string;
+    name: string;
+    equipmentCount: number;
+    image: string;
+}

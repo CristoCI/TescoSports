@@ -1,6 +1,6 @@
 import { PageHeader } from '@/components/page-header';
 import { getEquipmentData } from '@/lib/data';
-import type { Equipment } from '@/lib/types';
+import type { Category } from '@/lib/types';
 import { CategoryCard } from '@/components/category-card';
 import { UpsertCategorySheet } from '@/components/categories/upsert-category-sheet';
 import { Button } from '@/components/ui/button';
@@ -22,7 +22,7 @@ export default async function Home() {
     }
     acc[categoryName].equipmentCount += 1;
     return acc;
-  }, {} as Record<string, { id: string; name: string; equipmentCount: number, image: string; }>);
+  }, {} as Record<string, Category>);
 
 
   return (
