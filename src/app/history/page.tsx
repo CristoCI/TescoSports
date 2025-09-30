@@ -1,5 +1,5 @@
 import { PageHeader } from '@/components/page-header';
-import { rentalHistoryData } from '@/lib/data';
+import { getRentalHistory } from '@/lib/data';
 import {
   Table,
   TableHeader,
@@ -12,7 +12,9 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 
-export default function RentalHistoryPage() {
+export default async function RentalHistoryPage() {
+  const rentalHistoryData = await getRentalHistory();
+
   return (
     <>
       <PageHeader
@@ -33,20 +35,20 @@ export default function RentalHistoryPage() {
             </TableHeader>
             <TableBody>
               {rentalHistoryData.map((rental) => (
-                <TableRow key={rental.id}>
+                <TableRow key={rental.idRenta}>
                   <TableCell className="font-medium">
-                    <Link href={`/equipment/${rental.equipmentId}`} className="hover:underline text-primary">
+                    <Link href={`/equipment/${rental.idEquipo}`} className="hover:underline text-primary">
                         {rental.equipmentName}
                     </Link>
                   </TableCell>
                   <TableCell>{rental.studentName}</TableCell>
-                  <TableCell>{rental.rentalDate.toLocaleDateString()}</TableCell>
+                  <TableCell>{new Date(rental.fechaRenta).toLocaleDateString()}</TableCell>
                   <TableCell>
-                    {rental.returnDate ? rental.returnDate.toLocaleDateString() : '—'}
+                    {rental.fechaDevolucionReal ? new Date(rental.fechaDevolucionReal).toLocaleDateString() : '—'}
                   </TableCell>
                   <TableCell>
-                    <Badge variant={rental.returnDate ? 'secondary' : 'default'}>
-                      {rental.returnDate ? 'Devuelto' : 'Alquilado'}
+                    <Badge variant={rental.fechaDevolucionReal ? 'secondary' : 'default'}>
+                      {rental.estado}
                     </Badge>
                   </TableCell>
                 </TableRow>

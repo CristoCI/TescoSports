@@ -6,7 +6,11 @@ import { getEquipmentData } from '@/lib/data';
 export default async function CategoryPage({ params }: { params: { categoryName: string } }) {
   const categoryId = params.categoryName;
   const equipmentData = await getEquipmentData();
-  const filteredEquipment = equipmentData.filter((e) => e.category.id === categoryId);
+  
+  // Decodificar el nombre de la categoría de la URL
+  const decodedCategoryName = decodeURIComponent(categoryId);
+  
+  const filteredEquipment = equipmentData.filter((e) => e.categoria.toLowerCase().replace(/\s/g, '-') === decodedCategoryName.toLowerCase().replace(/\s/g, '-'));
 
   if (filteredEquipment.length === 0) {
     // We could show a "No equipment in this category" message,
@@ -14,7 +18,8 @@ export default async function CategoryPage({ params }: { params: { categoryName:
     notFound();
   }
 
-  const categoryName = filteredEquipment[0].category.name;
+  // Tomar el nombre de la categoría del primer elemento encontrado
+  const categoryName = filteredEquipment[0].categoria;
 
   return (
     <>
@@ -24,7 +29,7 @@ export default async function CategoryPage({ params }: { params: { categoryName:
       />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredEquipment.map((equipment) => (
-          <EquipmentCard key={equipment.id} equipment={equipment} />
+          <EquipmentCard key={equipment.idEquipo} equipment={equipment} />
         ))}
       </div>
     </>

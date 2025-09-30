@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getEquipmentById } from '@/lib/data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { PageHeader } from '@/components/page-header';
 import { StatusBadge } from '@/components/status-badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -15,45 +14,39 @@ export default async function EquipmentDetailsPage({ params }: { params: { id: s
     notFound();
   }
 
-  const placeholder = PlaceHolderImages.find((p) => p.id === equipment.imageId);
-
   return (
     <>
-      <PageHeader title={equipment.name} />
+      <PageHeader title={equipment.nombre} />
 
       <div className="grid md:grid-cols-2 gap-8">
         <div>
           <div className="relative aspect-video w-full overflow-hidden rounded-lg shadow-lg mb-4">
             <Image
-              src={placeholder?.imageUrl || `https://picsum.photos/seed/${equipment.id}/600/400`}
-              alt={placeholder?.description || equipment.name}
-              data-ai-hint={placeholder?.imageHint || 'sports equipment'}
+              src={equipment.foto || `https://picsum.photos/seed/${equipment.idEquipo}/600/400`}
+              alt={equipment.nombre}
               fill
               className="object-cover"
             />
-            <StatusBadge status={equipment.status} className="absolute top-3 right-3" />
+            <StatusBadge status={equipment.estado} className="absolute top-3 right-3" />
           </div>
-          <p className="mt-4 text-muted-foreground">{equipment.description}</p>
+          <p className="mt-4 text-muted-foreground">{equipment.descripcion}</p>
         </div>
 
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Reglas de Alquiler</CardTitle>
+              <CardTitle>Detalles</CardTitle>
             </CardHeader>
             <CardContent>
-              <ul className="space-y-2">
-                {equipment.rules.map((rule, index) => (
-                  <li key={index} className="flex items-start">
-                    <CheckCircle className="h-5 w-5 text-accent mr-2 mt-0.5 shrink-0" />
-                    <span>{rule}</span>
-                  </li>
-                ))}
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li className='flex justify-between'><span>Categoría:</span> <span className='font-bold'>{equipment.categoria}</span></li>
+                  <li className='flex justify-between'><span>Total:</span> <span className='font-bold'>{equipment.cantidadTotal}</span></li>
+                  <li className='flex justify-between'><span>Disponibles:</span> <span className='font-bold'>{equipment.cantidadDisponible}</span></li>
               </ul>
             </CardContent>
           </Card>
 
-          <EquipmentReservationCard equipmentStatus={equipment.status} />
+          <EquipmentReservationCard equipmentStatus={equipment.estado} />
         </div>
       </div>
     </>

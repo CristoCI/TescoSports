@@ -1,16 +1,17 @@
 import { PageHeader } from "@/components/page-header";
 import { InventoryForm } from "./components/inventory-form";
-import { getEquipmentData, rentalHistoryData } from "@/lib/data";
+import { getEquipmentData, getRentalHistory } from "@/lib/data";
 
 async function generateSampleData() {
   const equipmentData = await getEquipmentData();
+  const rentalHistoryData = await getRentalHistory();
   
   const historicalUsage = rentalHistoryData
-    .map(r => `- ${r.equipmentName} alquilado el ${r.rentalDate.toLocaleDateString()}`)
+    .map(r => `- ${r.equipmentName} alquilado el ${new Date(r.fechaRenta).toLocaleDateString()}`)
     .join('\n');
   
   const currentInventory = equipmentData
-    .map(e => `- ${e.name}: 1 unidad (${e.status})`)
+    .map(e => `- ${e.nombre}: ${e.cantidadTotal} unidades (${e.estado})`)
     .join('\n');
 
   return { historicalUsage, currentInventory };

@@ -3,18 +3,23 @@ import type { EquipmentStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export function StatusBadge({ status, className }: { status: EquipmentStatus, className?: string }) {
-  const translatedStatus = status === 'Available' ? 'Disponible' : status === 'Rented' ? 'Alquilado' : status;
+  const statusMap: Record<EquipmentStatus, { label: string, className: string }> = {
+    'Available': { label: 'Disponible', className: 'bg-accent text-accent-foreground' },
+    'Rented': { label: 'Alquilado', className: 'bg-muted text-muted-foreground' },
+    'In-Repair': { label: 'En Reparación', className: 'bg-destructive text-destructive-foreground' }
+  };
+
+  const currentStatus = statusMap[status] || { label: status, className: 'bg-muted text-muted-foreground' };
+  
   return (
     <Badge
       className={cn(
         "capitalize border-transparent",
-        status === 'Available'
-          ? "bg-accent text-accent-foreground"
-          : "bg-muted text-muted-foreground",
+        currentStatus.className,
         className
       )}
     >
-      {translatedStatus}
+      {currentStatus.label}
     </Badge>
   );
 }

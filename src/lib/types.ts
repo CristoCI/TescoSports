@@ -1,23 +1,41 @@
-export type EquipmentStatus = 'Available' | 'Rented';
+export type EquipmentStatus = 'Available' | 'Rented' | 'In-Repair';
 
 export interface Equipment {
-  id: string;
-  name: string;
-  description: string;
-  rules: string[];
-  status: EquipmentStatus;
-  category: {
-    id: string;
-    name: string;
-  };
-  imageId: string;
+  idEquipo: string;
+  nombre: string;
+  categoria: string;
+  cantidadTotal: number;
+  cantidadDisponible: number;
+  estado: EquipmentStatus;
+  descripcion: string;
+  foto: string; // URL de la imagen
+}
+
+export interface User {
+    uid: string;
+    rol: string;
+    matricula: string;
+    nombre: string;
+    apellido: string;
+    fotoPerfil: string;
+    salon: string;
+    credencial: string;
+    email: string;
+    telefono: string;
+    activo: boolean;
 }
 
 export interface Rental {
-  id:string;
-  equipmentId: string;
-  equipmentName: string;
-  studentName: string;
-  rentalDate: Date;
-  returnDate: Date | null;
+  idRenta: string;
+  idEquipo: string;
+  idUsuario: string;
+  fechaRenta: Date;
+  horaRenta: string;
+  fechaDevolucionProgramada: Date;
+  fechaDevolucionReal: Date | null;
+  estado: string;
+  supervisor: string;
+  // Propiedades unidas (joined)
+  equipmentName?: string;
+  studentName?: string;
 }

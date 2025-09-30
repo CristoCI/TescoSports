@@ -1,33 +1,40 @@
-
 import { PageHeader } from '@/components/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { getUsers } from '@/lib/data';
+import type { User } from '@/lib/types';
 
 export default async function DbExamplePage() {
-  // Se ha eliminado la consulta real a la base de datos para evitar errores de conexión.
-  // Ahora se utilizan datos de ejemplo.
-  const users: any[] = [
-    { id: 1, nombre: 'Usuario de Ejemplo 1', email: 'ejemplo1@test.com' },
-    { id: 2, nombre: 'Usuario de Ejemplo 2', email: 'ejemplo2@test.com' },
-  ];
+  let users: User[] = [];
   let error: string | null = null;
+  
+  try {
+    users = await getUsers();
+  } catch (e: any) {
+    error = `Error al conectar con la base de datos: ${e.message}`;
+  }
+
 
   const insertQuery = `
 INSERT INTO rentas (
-  equipmentId, 
-  equipmentName, 
-  studentName, 
-  rentalDate, 
-  returnDate
+  idEquipo, 
+  idUsuario, 
+  fechaRenta,
+  horaRenta,
+  fechaDevolucionProgramada,
+  estado,
+  supervisor
 ) 
-VALUES (?, ?, ?, ?, ?);
+VALUES (?, ?, ?, ?, ?, ?, ?);
   `.trim();
 
   const queryParams = [
     'bball-01',
-    'Balón de Baloncesto',
-    'Estudiante de Ejemplo',
+    'some-user-uid',
     new Date().toISOString().slice(0, 10), // Formato YYYY-MM-DD
-    null
+    new Date().toTimeString().slice(0, 8), // Formato HH:MM:SS
+    new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10), // 3 días a partir de ahora
+    'Alquilado',
+    'supervisor-uid'
   ];
 
 
@@ -45,6 +52,7 @@ VALUES (?, ?, ?, ?, ?);
           </CardHeader>
           <CardContent>
             <p>{error}</p>
+            <p className="mt-2 text-sm">Asegúrate de que las variables de entorno de la base de datos (.env) estén configuradas correctamente.</p>
           </CardContent>
         </Card>
       )}
@@ -56,21 +64,24 @@ VALUES (?, ?, ?, ?, ?);
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground mb-4">
-              Mostrando datos de ejemplo. La consulta a la base de datos real ha sido desactivada.
+              {users.length > 0 
+                ? `Mostrando los primeros ${Math.min(5, users.length)} usuarios encontrados en la base de datos.`
+                : 'No se encontraron usuarios o hubo un error al consultar la base de datos.'
+              }
             </p>
             <pre className="bg-muted p-4 rounded-lg overflow-x-auto">
-              <code>{JSON.stringify(users, null, 2)}</code>
+              <code>{JSON.stringify(users.slice(0, 5), null, 2)}</code>
             </pre>
           </CardContent>
         </Card>
         
         <Card>
           <CardHeader>
-            <CardTitle>INSERT en 'rentas'</CardTitle>
+            <CardTitle>Ejemplo de INSERT en 'rentas'</CardTitle>
           </CardHeader>
           <CardContent>
              <p className="text-sm text-muted-foreground mb-4">
-              A continuación se muestra un ejemplo de la consulta SQL para insertar un nuevo alquiler. No se ejecuta realmente para evitar errores, ya que no hay un sistema de usuarios activo.
+              A continuación se muestra un ejemplo de la consulta SQL y los parámetros para insertar un nuevo alquiler.
             </p>
             <h3 className="font-semibold mb-2 mt-4">Consulta SQL:</h3>
             <pre className="bg-muted p-4 rounded-lg overflow-x-auto">
@@ -90,5 +101,3 @@ VALUES (?, ?, ?, ?, ?);
     </>
   );
 }
-
-    

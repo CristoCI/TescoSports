@@ -14,9 +14,9 @@ import { getEquipmentData } from '@/lib/data';
 
 export default async function AdminDashboardPage() {
   const equipmentData = await getEquipmentData();
-  const totalEquipment = equipmentData.length;
-  const rentedItems = equipmentData.filter((e) => e.status === 'Rented').length;
-  const availableItems = totalEquipment - rentedItems;
+  const totalEquipment = equipmentData.reduce((sum, item) => sum + item.cantidadTotal, 0);
+  const availableItems = equipmentData.reduce((sum, item) => sum + item.cantidadDisponible, 0);
+  const rentedItems = totalEquipment - availableItems;
 
   return (
     <>

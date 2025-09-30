@@ -4,7 +4,7 @@ import React, { Fragment } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Home, ChevronRight } from 'lucide-react';
-import { equipmentData } from '@/lib/data';
+import { useEquipmentStore } from '@/hooks/use-equipment-store';
 
 const breadcrumbNameMap: { [key: string]: string } = {
   '/': 'Catálogo',
@@ -15,17 +15,18 @@ const breadcrumbNameMap: { [key: string]: string } = {
 };
 
 const getCategoryName = (id: string) => {
-  const equipment = equipmentData.find(e => e.category.id === id);
-  return equipment?.category.name || id;
+  const decodedId = decodeURIComponent(id);
+  // Transforma el id de la URL (ej. 'futbol-soccer') a un nombre legible (ej. 'Futbol Soccer')
+  return decodedId
+    .split('-')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
 };
 
-const getEquipmentName = (id: string) => {
-  const equipment = equipmentData.find(e => e.id === id);
-  return equipment?.name || id;
-};
 
 export function Breadcrumbs() {
   const pathname = usePathname();
+  const { equipment } = useEquipmentStore();
   const pathSegments = pathname.split('/').filter(segment => segment);
 
   const getSegmentName = (segment: string, index: number) => {
@@ -40,7 +41,12 @@ export function Breadcrumbs() {
     }
 
     if (pathSegments[index - 1] === 'equipment') {
-      return getEquipmentName(segment);
+      // Intentar obtener el nombre del equipo desde el store
+      const currentEquipment = equipment.find(e => e.idEquipo === segment);
+      if (currentEquipment) {
+        return currentEquipment.nombre;
+      }
+      return segment; // fallback al ID
     }
     
     return segment.charAt(0).toUpperCase() + segment.slice(1).replace(/-/g, ' ');
@@ -49,7 +55,6 @@ export function Breadcrumbs() {
   const getSegmentHref = (index: number) => {
     return `/${pathSegments.slice(0, index + 1).join('/')}`;
   }
-
 
   return (
     <nav aria-label="Breadcrumb" className="flex items-center text-sm font-medium text-foreground">
@@ -61,6 +66,7 @@ export function Breadcrumbs() {
           </Link>
         </li>
         {pathSegments.map((segment, index) => {
+          // No mostrar 'category' o 'equipment' como segmentos de texto
           if (segment === 'category' || segment === 'equipment') {
             return null;
           }

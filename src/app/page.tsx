@@ -7,10 +7,11 @@ export default async function Home() {
   const equipmentData = await getEquipmentData();
 
   const equipmentByCategory = equipmentData.reduce((acc, equipment) => {
-    const categoryName = equipment.category.name;
+    const categoryName = equipment.categoria;
     if (!acc[categoryName]) {
       acc[categoryName] = {
-        id: equipment.category.id,
+        // Crear un ID amigable para la URL a partir del nombre
+        id: categoryName.toLowerCase().replace(/\s/g, '-'),
         equipments: []
       };
     }
@@ -30,7 +31,7 @@ export default async function Home() {
             key={id} 
             categoryId={id}
             categoryName={categoryName}
-            equipmentImageId={equipments[0]?.imageId}
+            equipmentImageId={equipments[0]?.foto}
           />
         ))}
       </div>

@@ -1,361 +1,43 @@
-
-import type { Equipment, Rental } from './types';
+import type { Equipment, Rental, User } from './types';
 import { query } from './db';
 
 // --- DATABASE FUNCTIONS ---
 
 export async function getEquipmentData(): Promise<Equipment[]> {
-  // Se revierte para usar datos estáticos y evitar errores de conexión a la BD.
-  return equipmentData;
+  const result = (await query('SELECT * FROM equipos', [])) as any[];
+  return result.map(e => ({
+    ...e,
+    idEquipo: String(e.idEquipo) // Asegurarse que el ID es un string
+  }));
 }
 
 export async function getEquipmentById(id: string): Promise<Equipment | null> {
-    // Se revierte para usar datos estáticos.
-    const equipment = equipmentData.find(item => item.id === id);
-    return equipment || null;
+  const result = (await query('SELECT * FROM equipos WHERE idEquipo = ?', [id])) as any[];
+  if (result.length === 0) {
+    return null;
+  }
+  return {
+    ...result[0],
+    idEquipo: String(result[0].idEquipo)
+  };
 }
 
+export async function getRentalHistory(): Promise<Rental[]> {
+    const sql = `
+        SELECT 
+            r.*, 
+            e.nombre as equipmentName,
+            CONCAT(u.nombre, ' ', u.apellido) as studentName
+        FROM rentas r
+        JOIN equipos e ON r.idEquipo = e.idEquipo
+        JOIN usuarios u ON r.idUsuario = u.uid
+        ORDER BY r.fechaRenta DESC
+    `;
+    const results = (await query(sql, [])) as any[];
+    return results;
+}
 
-// --- STATIC DATA (to be migrated or for examples) ---
-
-// This data is now fetched from the database, but we keep it for reference or local testing if needed.
-export const equipmentData: Equipment[] = [
-  {
-    id: 'bball-01',
-    name: 'Balón de Baloncesto',
-    description: 'Balón de baloncesto de tamaño y peso oficial, apto para pistas interiores y exteriores. Ideal para prácticas o partidos de competición.',
-    rules: ['Debe ser devuelto al final del día.', 'Para uso exclusivo en las pistas del campus.', 'Informar de cualquier daño al devolverlo.'],
-    status: 'Available',
-    category: { id: 'baloncesto', name: 'Baloncesto' },
-    imageId: '1',
-  },
-  {
-    id: 'bball-hoop-01',
-    name: 'Aro/Canasta Portátil',
-    description: 'Canasta de baloncesto portátil con altura ajustable. Fácil de mover y perfecta para entrenar en cualquier lugar.',
-    rules: ['Asegurar la base con agua o arena antes de usar.', 'No colgarse del aro.'],
-    status: 'Available',
-    category: { id: 'baloncesto', name: 'Baloncesto' },
-    imageId: '19',
-  },
-  {
-    id: 'bball-cones-01',
-    name: 'Conos de Entrenamiento de Baloncesto',
-    description: 'Set de 12 conos de agilidad, ideales para ejercicios de dribbling y velocidad.',
-    rules: ['Devolver el set completo.', 'Limpiar antes de devolver.'],
-    status: 'Available',
-    category: { id: 'baloncesto', name: 'Baloncesto' },
-    imageId: '20',
-  },
-  {
-    id: 'bball-stopwatch-01',
-    name: 'Cronómetro Deportivo',
-    description: 'Cronómetro digital profesional para medir tiempos en entrenamientos y partidos.',
-    rules: ['Resistente al agua, pero no sumergible.', 'Devolver con su cordón.'],
-    status: 'Available',
-    category: { id: 'baloncesto', name: 'Baloncesto' },
-    imageId: '21',
-  },
-  {
-    id: 'bball-training-eq-01',
-    name: 'Equipo de Entrenamiento de Agilidad',
-    description: 'Set que incluye escalera de agilidad, vallas pequeñas y bandas de resistencia.',
-    rules: ['Devolver todos los componentes en su bolsa de transporte.'],
-    status: 'Rented',
-    category: { id: 'baloncesto', name: 'Baloncesto' },
-    imageId: '22',
-  },
-  {
-    id: 'bball-ref-eq-01',
-    name: 'Silbato y Equipo de Arbitraje',
-    description: 'Set de árbitro con silbato, tarjetas y manual de reglas.',
-    rules: ['Uso exclusivo para arbitrar partidos.', 'Devolver todos los elementos.'],
-    status: 'Available',
-    category: { id: 'baloncesto', name: 'Baloncesto' },
-    imageId: '23',
-  },
-  {
-    id: 'fball-01',
-    name: 'Balón de Fútbol Americano',
-    description: 'Balón de fútbol americano de tamaño reglamentario. Perfecto para un partido de lanzamiento o un partido completo.',
-    rules: ['Debe ser devuelto al final del día.', 'Para uso exclusivo en los campos del campus.'],
-    status: 'Rented',
-    category: { id: 'futbol-americano', name: 'Fútbol Americano' },
-    imageId: '2',
-  },
-  {
-    id: 'fball-helmet-01',
-    name: 'Casco de Fútbol Americano',
-    description: 'Casco con protección facial para máxima seguridad durante el juego. Ajustable a varias tallas.',
-    rules: ['Uso obligatorio en entrenamientos y partidos.', 'Reportar cualquier signo de daño estructural.'],
-    status: 'Available',
-    category: { id: 'futbol-americano', name: 'Fútbol Americano' },
-    imageId: '8',
-  },
-  {
-    id: 'fball-pads-01',
-    name: 'Hombreras y Protección',
-    description: 'Set completo de hombreras y protecciones para torso y piernas. Esencial para juego de contacto.',
-    rules: ['Debe ser devuelto limpio.', 'Asegurarse de que todas las piezas están presentes al devolver.'],
-    status: 'Available',
-    category: { id: 'futbol-americano', name: 'Fútbol Americano' },
-    imageId: '9',
-  },
-  {
-    id: 'fball-dummy-01',
-    name: 'Maniquí de Tacleo',
-    description: 'Maniquí de entrenamiento pesado para practicar tacleos y bloqueos de forma segura.',
-    rules: ['Para ser utilizado únicamente en los campos de entrenamiento designados.', 'No golpear con objetos que no sean equipo de protección.'],
-    status: 'Available',
-    category: { id: 'futbol-americano', name: 'Fútbol Americano' },
-    imageId: '10',
-  },
-  {
-    id: 'fball-cones-01',
-    name: 'Conos de Entrenamiento',
-    description: 'Set de 20 conos de agilidad para ejercicios de entrenamiento, drills y delimitación de campo.',
-    rules: ['Devolver el set completo.', 'Limpiar antes de devolver.'],
-    status: 'Available',
-    category: { id: 'futbol-americano', name: 'Fútbol Americano' },
-    imageId: '11',
-  },
-  {
-    id: 'fball-flags-01',
-    name: 'Set de Flag Football',
-    description: 'Equipo completo para dos equipos, incluyendo cinturones y banderas. Ideal para partidos sin contacto.',
-    rules: ['Asegurarse de que todos los cinturones y banderas están presentes al devolver.'],
-    status: 'Available',
-    category: { id: 'futbol-americano', name: 'Fútbol Americano' },
-    imageId: '12',
-  },
-  {
-    id: 'fball-ref-01',
-    name: 'Equipo de Arbitraje',
-    description: 'Incluye silbato, pañuelo de penalización y chaleco de árbitro. Para arbitrar partidos de forma oficial.',
-    rules: ['Devolver todos los componentes del set.'],
-    status: 'Rented',
-    category: { id: 'futbol-americano', name: 'Fútbol Americano' },
-    imageId: '13',
-  },
-  {
-    id: 'vball-01',
-    name: 'Balón de Voleibol',
-    description: 'Balón de voleibol de tacto suave para jugar en la playa o en interiores. Ligero y fácil de manejar.',
-    rules: ['Debe ser devuelto al final del día.', 'Limpiar la arena antes de devolverlo.'],
-    status: 'Available',
-    category: { id: 'voleibol', name: 'Voleibol' },
-    imageId: '3',
-  },
-  {
-    id: 'vball-net-01',
-    name: 'Red Profesional de Voleibol',
-    description: 'Red de tamaño reglamentario con postes de altura ajustable. Apta para competición.',
-    rules: ['Requiere la ayuda de dos personas para su montaje.', 'Devolver todos los componentes en su funda.'],
-    status: 'Available',
-    category: { id: 'voleibol', name: 'Voleibol' },
-    imageId: '14',
-  },
-  {
-    id: 'vball-kneepads-01',
-    name: 'Rodilleras de Protección',
-    description: 'Par de rodilleras acolchadas para proteger durante planchas y caídas.',
-    rules: ['Devolver limpias.', 'Disponibles en varias tallas.'],
-    status: 'Available',
-    category: { id: 'voleibol', name: 'Voleibol' },
-    imageId: '15',
-  },
-  {
-    id: 'vball-launcher-01',
-    name: 'Máquina Lanzadora de Balones',
-    description: 'Máquina automática para practicar recepciones, pases y defensas. Velocidad y ángulo ajustables.',
-    rules: ['Uso exclusivo bajo supervisión de un entrenador.', 'Devolver con su carro de transporte.'],
-    status: 'Available',
-    category: { id: 'voleibol', name: 'Voleibol' },
-    imageId: '16',
-  },
-  {
-    id: 'vball-scoreboard-01',
-    name: 'Sistema de Puntuación',
-    description: 'Marcador electrónico portátil con control remoto para llevar la puntuación de los partidos.',
-    rules: ['Devolver el marcador y el control remoto.', 'Revisar las baterías antes de usar.'],
-    status: 'Available',
-    category: { id: 'voleibol', name: 'Voleibol' },
-    imageId: '17',
-  },
-  {
-    id: 'vball-lines-01',
-    name: 'Líneas Demarcadoras Portátiles',
-    description: 'Set de líneas para marcar una cancha de voleibol en arena o césped.',
-    rules: ['Limpiar y enrollar correctamente antes de devolver.', 'Asegurarse de que todas las estacas están presentes.'],
-    status: 'Available',
-    category: { id: 'voleibol', name: 'Voleibol' },
-    imageId: '18',
-  },
-  {
-    id: 'pp-table-01',
-    name: 'Mesa de Ping Pong Profesional',
-    description: 'Mesa de tamaño reglamentario para competición, con superficie de juego de alta calidad.',
-    rules: ['Se requiere un espacio amplio para su instalación.', 'Devolver con la red desmontada.'],
-    status: 'Available',
-    category: { id: 'ping-pong', name: 'Ping Pong' },
-    imageId: '24',
-  },
-  {
-    id: 'pp-racket-01',
-    name: 'Raquetas/Paletas de Ping Pong',
-    description: 'Set de dos raquetas de nivel intermedio, ideales para mejorar el control y la velocidad.',
-    rules: ['Informar de cualquier daño en la goma.', 'Devolver en su estuche.'],
-    status: 'Available',
-    category: { id: 'ping-pong', name: 'Ping Pong' },
-    imageId: '25',
-  },
-  {
-    id: 'pp-balls-01',
-    name: 'Pelotas de Ping Pong (Caja de 12)',
-    description: 'Caja con 12 pelotas de 3 estrellas, perfectas para entrenamiento y competición.',
-    rules: ['Devolver la caja con todas las pelotas posibles.', 'Reportar si se rompen durante el juego.'],
-    status: 'Available',
-    category: { id: 'ping-pong', name: 'Ping Pong' },
-    imageId: '26',
-  },
-  {
-    id: 'pp-net-01',
-    name: 'Red y Soportes para Ping Pong',
-    description: 'Set de red y soportes de fácil instalación, compatible con la mayoría de las mesas.',
-    rules: ['Ajustar la tensión de la red correctamente.', 'No tirar de la red.'],
-    status: 'Available',
-    category: { id: 'ping-pong', name: 'Ping Pong' },
-    imageId: '27',
-  },
-  {
-    id: 'pp-robot-01',
-    name: 'Robot Lanzapelotas',
-    description: 'Robot para entrenamiento individual que puede lanzar pelotas con diferentes efectos y velocidades.',
-    rules: ['Requiere supervisión para su primer uso.', 'Utilizar solo pelotas de ping pong.'],
-    status: 'Rented',
-    category: { id: 'ping-pong', name: 'Ping Pong' },
-    imageId: '28',
-  },
-  {
-    id: 'pp-scoreboard-01',
-    name: 'Marcador de Ping Pong',
-    description: 'Marcador manual de sobremesa para llevar la puntuación de los partidos.',
-    rules: ['Fácil de transportar y usar.', 'Devolver con todos los números intactos.'],
-    status: 'Available',
-    category: { id: 'ping-pong', name: 'Ping Pong' },
-    imageId: '29',
-  },
-  {
-    id: 'pp-barriers-01',
-    name: 'Barreras Protectoras',
-    description: 'Set de 4 barreras para delimitar el área de juego y evitar que las pelotas se alejen.',
-    rules: ['Colocar a una distancia segura de la mesa.', 'Devolver en su bolsa de transporte.'],
-    status: 'Available',
-    category: { id: 'ping-pong', name: 'Ping Pong' },
-    imageId: '30',
-  },
-  {
-    id: 'soccer-ball-01',
-    name: 'Balones de Fútbol (Varios Tamaños)',
-    description: 'Balones de fútbol de alta calidad, disponibles en tamaños 3, 4 y 5 para diferentes edades y niveles de juego.',
-    rules: ['Especificar tamaño al alquilar.', 'Devolver desinflado si se solicita.'],
-    status: 'Available',
-    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
-    imageId: '31',
-  },
-  {
-    id: 'soccer-goals-01',
-    name: 'Porterías de Fútbol (Regulares y Portátiles)',
-    description: 'Disponibles porterías de tamaño reglamentario para campos oficiales y sets de porterías portátiles para entrenamiento.',
-    rules: ['El montaje de porterías regulares requiere asistencia.', 'Las portátiles deben ser devueltas en su bolsa.'],
-    status: 'Available',
-    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
-    imageId: '32',
-  },
-  {
-    id: 'soccer-nets-01',
-    name: 'Redes para Porterías',
-    description: 'Redes de repuesto para porterías de tamaño reglamentario. Material resistente a la intemperie.',
-    rules: ['Verificar que no tengan roturas al devolver.', 'Se entregan en bolsa de transporte.'],
-    status: 'Available',
-    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
-    imageId: '33',
-  },
-  {
-    id: 'soccer-shinguards-01',
-    name: 'Espinilleras/Canilleras',
-    description: 'Espinilleras de protección de varios tamaños. Obligatorias para partidos y entrenamientos con contacto.',
-    rules: ['Devolver limpias.', 'Ajustar correctamente para evitar lesiones.'],
-    status: 'Available',
-    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
-    imageId: '34',
-  },
-  {
-    id: 'soccer-cones-01',
-    name: 'Conos y Platillos de Entrenamiento',
-    description: 'Set completo de conos y platillos para ejercicios de agilidad, regate y tácticos.',
-    rules: ['Devolver el set completo y limpio.', 'Apilar por color y tamaño.'],
-    status: 'Rented',
-    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
-    imageId: '35',
-  },
-  {
-    id: 'soccer-dummies-01',
-    name: 'Dummies/Muñecos para Barrera',
-    description: 'Set de 5 muñecos inflables para practicar tiros libres y tácticas de barrera defensiva.',
-    rules: ['Inflar solo con la bomba proporcionada.', 'No usar en superficies punzantes.'],
-    status: 'Available',
-    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
-    imageId: '36',
-  },
-  {
-    id: 'soccer-ref-kit-01',
-    name: 'Equipos de Arbitraje',
-    description: 'Set de arbitraje completo con tarjetas (amarilla y roja), silbato y banderas para jueces de línea.',
-    rules: ['Devolver todos los componentes.', 'Limpiar el silbato antes de devolver.'],
-    status: 'Available',
-    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
-    imageId: '37',
-  },
-  {
-    id: 'soccer-scoreboard-01',
-    name: 'Marcadores Electrónicos',
-    description: 'Marcador electrónico portátil para llevar el tanteo en partidos. Incluye control remoto.',
-    rules: ['Proteger de la lluvia.', 'Devolver con el control remoto y cargador.'],
-    status: 'Available',
-    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
-    imageId: '38',
-  },
-  {
-    id: 'soccer-inflatable-goals-01',
-    name: 'Porterías Inflables',
-    description: 'Set de dos porterías inflables pequeñas, ideales para partidos infantiles o entrenamientos recreativos.',
-    rules: ['Usar solo en césped o superficies blandas.', 'Desinflar y doblar correctamente.'],
-    status: 'Available',
-    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
-    imageId: '39',
-  },
-  {
-    id: 'soccer-ball-machine-01',
-    name: 'Máquinas Lanzapelotas',
-    description: 'Máquina para entrenamiento de porteros y jugadores, capaz de lanzar balones a diferentes velocidades y con efecto.',
-    rules: ['Requiere supervisión de un entrenador.', 'Utilizar solo balones de fútbol apropiados.'],
-    status: 'Available',
-    category: { id: 'futbol-soccer', name: 'Fútbol (Soccer)' },
-    imageId: '40',
-  }
-];
-
-export const rentalHistoryData: Rental[] = [
-  { id: 'r-001', equipmentId: 'fball-01', equipmentName: 'Balón de Fútbol Americano', studentName: 'Alex Johnson', rentalDate: new Date('2024-05-10'), returnDate: new Date('2024-05-10') },
-  { id: 'r-003', equipmentId: 'bball-01', equipmentName: 'Baloncesto', studentName: 'Sam Lee', rentalDate: new Date('2024-05-09'), returnDate: new Date('2024-05-10') },
-  { id: 'r-005', equipmentId: 'vball-01', equipmentName: 'Voleibol', studentName: 'Ben Carter', rentalDate: new Date('2024-05-07'), returnDate: new Date('2024-05-07') },
-  { id: 'r-006', equipmentId: 'fball-ref-01', equipmentName: 'Equipo de Arbitraje', studentName: 'Chloe Davis', rentalDate: new Date('2024-05-11'), returnDate: null },
-  { id: 'r-007', equipmentId: 'bball-training-eq-01', equipmentName: 'Equipo de Entrenamiento de Agilidad', studentName: 'John Doe', rentalDate: new Date('2024-05-12'), returnDate: null },
-  { id: 'r-008', equipmentId: 'pp-robot-01', equipmentName: 'Robot Lanzapelotas', studentName: 'Emily White', rentalDate: new Date('2024-05-13'), returnDate: null },
-  { id: 'r-009', equipmentId: 'soccer-cones-01', equipmentName: 'Conos y Platillos de Entrenamiento', studentName: 'David Green', rentalDate: new Date('2024-05-14'), returnDate: null },
-];
-
-    
-
-    
+export async function getUsers(): Promise<User[]> {
+    const results = (await query('SELECT * FROM usuarios', [])) as any[];
+    return results;
+}
