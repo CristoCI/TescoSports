@@ -1,9 +1,13 @@
+// --- DATABASE CONNECTION DISABLED ---
+// The application is currently in "demo mode" and uses mock data from /src/lib/data.ts.
+// To connect to a real MySQL database, you would:
+// 1. Fill in your database credentials in the .env file.
+// 2. Uncomment the code below.
+// 3. Update the functions in /src/lib/data.ts to perform real database queries.
+
+/*
 import mysql from 'mysql2/promise';
 import 'dotenv/config';
-
-// --- DATABASE CONNECTION ---
-// La conexión a la base de datos está habilitada.
-// Las credenciales se leen desde el archivo .env
 
 declare global {
   var __dbPool: mysql.Pool | undefined;
@@ -46,14 +50,11 @@ export async function query(sql: string, params: any[]) {
   }
 }
 
-// Healthcheck opcional al arrancar
-(async () => {
-  try {
-    // No realizar el healthcheck aquí para evitar problemas en el arranque
-    // La conexión se verificará con la primera consulta real.
-  } catch (e) {
-    // El error ya se imprime en la función query, así que no es necesario volver a imprimirlo aquí.
-  }
-})();
-
 export default pool;
+*/
+
+// Dummy query function for demo mode
+export async function query(sql: string, params: any[]) {
+  console.log("DEMO MODE: Running query (no-op):", sql, params);
+  return [];
+}

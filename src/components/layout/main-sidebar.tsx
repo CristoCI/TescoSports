@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, ListCollapse, Shield, Database } from 'lucide-react';
+import { Home, ListCollapse, Shield, ListOrdered } from 'lucide-react';
 import {
   Sidebar,
   SidebarHeader,
@@ -17,14 +17,10 @@ import {
 import { Logo } from '@/components/logo';
 import { useAuth } from '@/hooks/use-auth';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { Button } from '../ui/button';
-import { useRouter } from 'next/navigation';
 
 const menuItems = [
   { href: '/', label: 'Catálogo de Equipos', icon: Home },
   { href: '/history', label: 'Historial de Alquileres', icon: ListCollapse },
-  { href: '/admin', label: 'Panel de Administración', icon: Shield },
-  { href: '/db-example', label: 'Ejemplo DB', icon: Database },
 ];
 
 export function MainSidebar() {
@@ -45,7 +41,7 @@ export function MainSidebar() {
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
                 asChild
-                isActive={pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href))}
+                isActive={pathname === item.href}
                 tooltip={{ children: item.label, side: "right", align: "center" }}
               >
                 <Link href={item.href}>
@@ -55,6 +51,18 @@ export function MainSidebar() {
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname.startsWith('/admin')}
+                tooltip={{ children: "Administración", side: "right", align: "center" }}
+              >
+                <Link href="/admin">
+                  <Shield />
+                  <span>Administración</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter className="p-2 flex flex-col gap-2">

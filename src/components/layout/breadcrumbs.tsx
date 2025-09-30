@@ -11,12 +11,11 @@ const breadcrumbNameMap: { [key: string]: string } = {
   '/history': 'Historial de Alquileres',
   '/admin': 'Panel de Administración',
   '/admin/inventory-intelligence': 'Inteligencia de Inventario',
-  '/db-example': 'Ejemplo DB',
+  '/admin/inventory-management': 'Gestión de Inventario',
 };
 
 const getCategoryName = (id: string) => {
   const decodedId = decodeURIComponent(id);
-  // Transforma el id de la URL (ej. 'futbol-soccer') a un nombre legible (ej. 'Futbol Soccer')
   return decodedId
     .split('-')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
@@ -36,17 +35,17 @@ export function Breadcrumbs() {
       return breadcrumbNameMap[fullPath];
     }
     
-    if (pathSegments[index - 1] === 'category') {
+    const prevSegment = pathSegments[index - 1];
+    if (prevSegment === 'category') {
       return getCategoryName(segment);
     }
 
-    if (pathSegments[index - 1] === 'equipment') {
-      // Intentar obtener el nombre del equipo desde el store
+    if (prevSegment === 'equipment') {
       const currentEquipment = equipment.find(e => e.idEquipo === segment);
       if (currentEquipment) {
         return currentEquipment.nombre;
       }
-      return segment; // fallback al ID
+      return segment; 
     }
     
     return segment.charAt(0).toUpperCase() + segment.slice(1).replace(/-/g, ' ');
@@ -66,8 +65,8 @@ export function Breadcrumbs() {
           </Link>
         </li>
         {pathSegments.map((segment, index) => {
-          // No mostrar 'category' o 'equipment' como segmentos de texto
-          if (segment === 'category' || segment === 'equipment') {
+          const isHiddenSegment = segment === 'category' || segment === 'equipment';
+          if (isHiddenSegment) {
             return null;
           }
 

@@ -77,13 +77,15 @@ export default async function AdminDashboardPage() {
               <ListOrdered className="text-primary" /> Gestionar Inventario
             </CardTitle>
             <CardDescription>
-              Ver y gestionar todos los artículos de equipo en el catálogo.
+              Ver, añadir, editar y eliminar artículos de equipo en el catálogo.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex-grow" />
           <CardFooter>
-            <Button variant="outline" disabled className='w-full'>
-              Gestionar Artículos (Próximamente)
+             <Button asChild className='w-full'>
+              <Link href="/admin/inventory-management">
+                Gestionar Artículos <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
             </Button>
           </CardFooter>
         </Card>
