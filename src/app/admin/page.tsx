@@ -10,9 +10,10 @@ import {
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ArrowRight, BrainCircuit, ListOrdered } from 'lucide-react';
-import { equipmentData } from '@/lib/data';
+import { getEquipmentData } from '@/lib/data';
 
-export default function AdminDashboardPage() {
+export default async function AdminDashboardPage() {
+  const equipmentData = await getEquipmentData();
   const totalEquipment = equipmentData.length;
   const rentedItems = equipmentData.filter((e) => e.status === 'Rented').length;
   const availableItems = totalEquipment - rentedItems;

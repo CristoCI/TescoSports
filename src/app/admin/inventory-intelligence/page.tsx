@@ -1,8 +1,10 @@
 import { PageHeader } from "@/components/page-header";
 import { InventoryForm } from "./components/inventory-form";
-import { equipmentData, rentalHistoryData } from "@/lib/data";
+import { getEquipmentData, rentalHistoryData } from "@/lib/data";
 
-function generateSampleData() {
+async function generateSampleData() {
+  const equipmentData = await getEquipmentData();
+  
   const historicalUsage = rentalHistoryData
     .map(r => `- ${r.equipmentName} alquilado el ${r.rentalDate.toLocaleDateString()}`)
     .join('\n');
@@ -14,8 +16,8 @@ function generateSampleData() {
   return { historicalUsage, currentInventory };
 }
 
-export default function InventoryIntelligencePage() {
-  const { historicalUsage, currentInventory } = generateSampleData();
+export default async function InventoryIntelligencePage() {
+  const { historicalUsage, currentInventory } = await generateSampleData();
   
   return (
     <>

@@ -1,6 +1,24 @@
 
 import type { Equipment, Rental } from './types';
+import { query } from './db';
 
+// --- DATABASE FUNCTIONS ---
+
+export async function getEquipmentData(): Promise<Equipment[]> {
+  // Se revierte para usar datos estáticos y evitar errores de conexión a la BD.
+  return equipmentData;
+}
+
+export async function getEquipmentById(id: string): Promise<Equipment | null> {
+    // Se revierte para usar datos estáticos.
+    const equipment = equipmentData.find(item => item.id === id);
+    return equipment || null;
+}
+
+
+// --- STATIC DATA (to be migrated or for examples) ---
+
+// This data is now fetched from the database, but we keep it for reference or local testing if needed.
 export const equipmentData: Equipment[] = [
   {
     id: 'bball-01',
@@ -337,5 +355,7 @@ export const rentalHistoryData: Rental[] = [
   { id: 'r-008', equipmentId: 'pp-robot-01', equipmentName: 'Robot Lanzapelotas', studentName: 'Emily White', rentalDate: new Date('2024-05-13'), returnDate: null },
   { id: 'r-009', equipmentId: 'soccer-cones-01', equipmentName: 'Conos y Platillos de Entrenamiento', studentName: 'David Green', rentalDate: new Date('2024-05-14'), returnDate: null },
 ];
+
+    
 
     

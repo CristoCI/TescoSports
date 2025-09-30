@@ -1,10 +1,11 @@
 import { notFound } from 'next/navigation';
 import { EquipmentCard } from '@/components/equipment-card';
 import { PageHeader } from '@/components/page-header';
-import { equipmentData } from '@/lib/data';
+import { getEquipmentData } from '@/lib/data';
 
-export default function CategoryPage({ params }: { params: { categoryName: string } }) {
+export default async function CategoryPage({ params }: { params: { categoryName: string } }) {
   const categoryId = params.categoryName;
+  const equipmentData = await getEquipmentData();
   const filteredEquipment = equipmentData.filter((e) => e.category.id === categoryId);
 
   if (filteredEquipment.length === 0) {

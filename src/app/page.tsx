@@ -2,11 +2,13 @@ import Link from 'next/link';
 import { EquipmentCard } from '@/components/equipment-card';
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
-import { equipmentData } from '@/lib/data';
+import { getEquipmentData } from '@/lib/data';
 import type { Equipment } from '@/lib/types';
 import { ArrowRight } from 'lucide-react';
 
-export default function Home() {
+export default async function Home() {
+  const equipmentData = await getEquipmentData();
+
   const equipmentByCategory = equipmentData.reduce((acc, equipment) => {
     const categoryName = equipment.category.name;
     if (!acc[categoryName]) {

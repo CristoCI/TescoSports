@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { equipmentData } from '@/lib/data';
+import { getEquipmentById } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { PageHeader } from '@/components/page-header';
 import { StatusBadge } from '@/components/status-badge';
@@ -8,8 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle } from 'lucide-react';
 import { EquipmentReservationCard } from './components/equipment-reservation-card';
 
-export default function EquipmentDetailsPage({ params }: { params: { id: string } }) {
-  const equipment = equipmentData.find((e) => e.id === params.id);
+export default async function EquipmentDetailsPage({ params }: { params: { id: string } }) {
+  const equipment = await getEquipmentById(params.id);
 
   if (!equipment) {
     notFound();
